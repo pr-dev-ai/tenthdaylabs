@@ -215,6 +215,9 @@
   .fcols a,.fcols span{display:block;color:#93a0b8;text-decoration:none;margin-bottom:6px}
   .fcols a:hover{color:var(--mint)}
   .fcols p{max-width:22em}
+  .fcols a.flogo{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+  .fcols a.flogo strong{margin:0;font-size:1.15rem}
+  .fcols a.flogo img{border:2px solid var(--mint)}
   footer .fine{border-top:1px solid #2b3a5e}
   @media (max-width:980px){.cases{grid-template-columns:repeat(2,1fr)}.svcgrid{grid-template-columns:repeat(2,1fr)}.why{grid-template-columns:repeat(2,1fr)}.steps{grid-template-columns:repeat(2,1fr)}.steps li:nth-child(2){border-right:0}.steps li:nth-child(-n+2){border-bottom:2px solid var(--ink)}}
   @media (max-width:700px){.team{grid-template-columns:1fr}.svcgrid,.pk,.cases,.why,.fcols{grid-template-columns:1fr}.steps{grid-template-columns:1fr}.steps li{border-right:0;border-bottom:2px solid var(--ink)}.steps li:last-child{border-bottom:0}.pkg.main{order:-1}}
@@ -485,7 +488,7 @@
 
 <footer>
   <div class="wrap fcols">
-    <div><strong>Tenth Day Labs</strong><p>AI assistants and automation, starting with a working prototype in 10 days.</p></div>
+    <div><a class="flogo" href="#top"><img src="assets/logo-mark.svg" width="44" height="44" alt=""><strong>Tenth Day Labs</strong></a><p>AI assistants and automation, starting with a working prototype in 10 days.</p></div>
     <div><strong>Services</strong><a href="#services">Voice assistants</a><a href="#services">Support and sales assistants</a><a href="#services">Workflow automation</a><a href="#services">AI inside your product</a></div>
     <div><strong>Company</strong><a href="#packages">Packages</a><a href="#process">How we work</a><a href="#work">Past work</a><a href="#about">About</a></div>
     <div><strong>Contact</strong><a href="mailto:hello@tenthdaylabs.com">hello@tenthdaylabs.com</a><span>Hyderabad, India</span></div>
