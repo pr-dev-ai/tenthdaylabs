@@ -200,6 +200,12 @@
   .case .links{margin-top:14px;display:flex;flex-wrap:wrap;gap:8px 18px}
   .case .links a{font-weight:700;font-size:.95rem;color:var(--brand);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}
   .case .links a:hover{color:var(--ink)}
+  .case.toolask{grid-column:1/-1;display:grid;grid-template-columns:auto 1fr auto;column-gap:22px;align-items:center}
+  .case.toolask .ico{grid-row:1/3;margin-bottom:0}
+  .case.toolask h3{grid-column:2;margin-bottom:4px}
+  .case.toolask p{grid-column:2}
+  .case.toolask .links{grid-column:3;grid-row:1/3;margin-top:0}
+  @media (max-width:700px){.case.toolask{display:block}.case.toolask .ico{margin-bottom:16px}.case.toolask h3{margin-bottom:8px}.case.toolask .links{margin-top:14px}}
   .team{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-bottom:44px}
   .team h3{font-size:1.12rem;margin-bottom:8px;padding-top:14px;border-top:4px solid var(--brand)}
   .team p{color:var(--soft);font-size:.96rem}
@@ -438,7 +444,8 @@
       <div class="cases">
         <article class="case"><span class="ico"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M9 11h7M9 15h7"/></svg></span><h3>Invoice assistant</h3><p>Reads a supplier invoice, fills the accounts entry, checks the maths, and waits for a person to approve it.</p><p class="stackline">Python, FastAPI, PDF and photo invoices</p><p class="links"><a href="https://github.com/tenthdaylabs/invoice-assistant">Code on GitHub</a><a href="https://youtube.com/shorts/PbFyc8Vt36I">Watch the demo</a></p></article>
         <article class="case"><span class="ico"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><rect x="3" y="5" width="18" height="14"/><path d="M3 7l9 6 9-6"/></svg></span><h3>Support inbox assistant</h3><p>Sorts customer emails and drafts replies from your own policy notes and order data. Every fact in a reply is checked, and a person approves. It never sends anything.</p><p class="stackline">Python, FastAPI, emails as files or a mailbox</p><p class="links"><a href="https://github.com/tenthdaylabs/support-inbox-assistant">Code on GitHub</a><a href="https://youtube.com/shorts/KmWoBozGD5M">Watch the demo</a></p></article>
-        <article class="case"><span class="ico"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><rect x="4" y="4" width="16" height="16"/><path d="M12 8v8M8 12h8"/></svg></span><h3>Ask for a tool or a feature</h3><p>Use them, improve them, or open an issue on GitHub to ask for a feature. If it makes sense, it gets built.</p><p class="links"><a href="https://github.com/tenthdaylabs">All tools on GitHub</a></p></article>
+        <article class="case"><span class="ico"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><rect x="3" y="4" width="7" height="16"/><rect x="14" y="4" width="7" height="16"/><path d="M10 9h4M10 15h4"/></svg></span><h3>GSTR-2B reconciler</h3><p>Matches your purchase register against GSTR-2B in your browser. A person approves every near match, and it writes one Excel workbook for the month. Not yet run on a real portal download.</p><p class="stackline">Python, runs in your browser, Excel and JSON files</p><p class="links"><a href="https://github.com/tenthdaylabs/gst-2b-reconciler">Code on GitHub</a><a href="https://youtube.com/shorts/0sgk5T7J9Kg">Watch the demo</a></p></article>
+        <article class="case toolask"><span class="ico"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><rect x="4" y="4" width="16" height="16"/><path d="M12 8v8M8 12h8"/></svg></span><h3>Ask for a tool or a feature</h3><p>Use them, improve them, or open an issue on GitHub to ask for a feature. If it makes sense, it gets built.</p><p class="links"><a href="https://github.com/tenthdaylabs">All tools on GitHub</a></p></article>
       </div>
     </div>
   </section>
