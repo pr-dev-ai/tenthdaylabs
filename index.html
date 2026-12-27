@@ -3,245 +3,189 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Tenth Day Labs | A working AI prototype on the tenth day</title>
-<meta name="description" content="Tenth Day Labs builds AI assistants and automation for voice and text, starting with a working prototype in 10 days.">
-<meta property="og:title" content="Tenth Day Labs">
-<meta property="og:description" content="A working AI prototype on the tenth day. Fixed scope, fixed price.">
+<title>Tenth Day Labs | Physical AI, proven in simulation</title>
+<meta name="description" content="Tenth Day Labs is a physical AI studio. We build robot perception and edge AI, and prove it inside NVIDIA Isaac Sim against ground truth before it runs in the real world.">
+<meta property="og:title" content="Tenth Day Labs — Physical AI">
+<meta property="og:description" content="Robot perception and edge AI, tested in NVIDIA Isaac Sim against ground truth before it ships.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://tenthdaylabs.com/">
-<meta name="theme-color" content="#0B5D4B">
+<meta name="theme-color" content="#0E1A2B">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230B5D4B'/%3E%3Crect x='13' y='12' width='38' height='42' fill='%23FBFCFD' stroke='%2314213D' stroke-width='4'/%3E%3Crect x='11' y='10' width='42' height='12' fill='%2314213D'/%3E%3Crect x='21' y='28' width='6' height='20' fill='%230B5D4B'/%3E%3Crect x='32' y='28' width='13' height='20' rx='6.5' fill='none' stroke='%230B5D4B' stroke-width='5.5'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..800&family=Big+Shoulders+Display:wght@700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..800&family=Big+Shoulders+Display:wght@700;900&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
 <style>
   :root{
-    --paper:#EDF1F4;      /* cool calendar paper */
-    --sheet:#FBFCFD;      /* a single page */
-    --ink:#14213D;        /* navy printing ink */
-    --soft:#566078;       /* secondary text */
-    --rule:#C3CEDA;       /* ruled lines */
-    --red:#0B5D4B;        /* day ten, printed in the brand green */
-    --marker:#3DDC97;     /* mint highlight */
-    --brand:#0B5D4B;      /* Tenth Day green: the company colour */
+    --ink:#0E1A2B;        /* deep navy — the lab */
+    --ink2:#13233B;       /* raised navy panel */
+    --paper:#EDF1F4;      /* cool light ground */
+    --sheet:#FBFCFD;      /* a card face */
+    --line:#24374F;       /* borders on dark */
+    --rule:#C3CEDA;       /* borders on light */
+    --soft:#566078;       /* secondary text on light */
+    --dim:#8FA3BC;        /* secondary text on dark */
+    --brand:#0B5D4B;      /* Tenth Day green */
     --brand-deep:#0A5142;
-    --mint:#3DDC97;       /* bright partner to the green */
+    --mint:#3DDC97;       /* signal mint */
   }
   *{box-sizing:border-box;margin:0;padding:0}
   html{scroll-behavior:smooth}
   body{background:var(--paper);color:var(--ink);font-family:"Archivo",system-ui,sans-serif;font-size:17px;line-height:1.55;overflow-x:hidden}
   a{color:inherit}
-  a:focus-visible,button:focus-visible{outline:3px solid var(--red);outline-offset:3px}
-  .wrap{max-width:1120px;margin:0 auto;padding:0 24px}
-  h1,h2,h3{font-stretch:112%;font-weight:800;line-height:1.02;letter-spacing:-0.025em}
-  .num{font-family:"Big Shoulders Display",sans-serif;font-weight:900;line-height:.82}
+  a:focus-visible,button:focus-visible{outline:3px solid var(--mint);outline-offset:3px}
+  .wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+  .wrap.narrow{max-width:860px}
+  h1,h2,h3{font-stretch:112%;font-weight:800;line-height:1.04;letter-spacing:-0.025em}
+  .mono{font-family:"JetBrains Mono",ui-monospace,monospace;font-weight:500}
+  .eyebrow{font-family:"JetBrains Mono",monospace;font-size:.82rem;letter-spacing:.14em;text-transform:uppercase;color:var(--mint)}
 
   /* ---------- nav ---------- */
-  .bar{position:sticky;top:0;z-index:20;background:var(--brand);border-bottom:2px solid var(--ink)}
-  .bar nav{display:flex;align-items:center;justify-content:space-between;height:62px}
-  .brand{display:flex;align-items:center;gap:11px;text-decoration:none;font-weight:800;font-stretch:112%;font-size:1.05rem}
-  .brand .chip{width:38px;height:38px;background:var(--sheet);border:2px solid var(--ink);border-top-width:8px;display:grid;place-items:center;font-size:1.35rem;padding-top:2px;box-shadow:3px 3px 0 var(--ink)}
-  .brand .chip.is-ten{color:var(--red)}
-  .menu{display:flex;gap:28px;font-size:.95rem;font-weight:500}
-  .menu a{text-decoration:none;border-bottom:2px solid transparent}
-  .menu a:hover{border-color:var(--ink)}
-  .go{display:inline-block;background:var(--ink);color:var(--sheet);text-decoration:none;font-weight:700;padding:13px 22px;border:2px solid var(--ink);transition:background .15s,color .15s}
-  .go:hover{background:var(--red);border-color:var(--red)}
+  .bar{position:sticky;top:0;z-index:30;background:rgba(14,26,43,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  .bar nav{display:flex;align-items:center;justify-content:space-between;height:64px}
+  .brand{display:flex;align-items:center;gap:11px;text-decoration:none;font-weight:800;font-stretch:112%;font-size:1.05rem;color:var(--sheet)}
+  .brand img{display:block;width:34px;height:34px}
+  .menu{display:flex;gap:26px;font-size:.93rem;font-weight:500;color:var(--dim)}
+  .menu a{text-decoration:none;padding-bottom:3px;border-bottom:2px solid transparent}
+  .menu a:hover{color:var(--sheet);border-color:var(--mint)}
+  .go{display:inline-block;background:var(--mint);color:var(--ink);text-decoration:none;font-weight:700;padding:12px 20px;border:2px solid var(--mint);transition:background .15s,color .15s,transform .15s}
+  .go:hover{background:transparent;color:var(--mint);transform:translateY(-1px)}
   .go.slim{padding:8px 15px;font-size:.92rem}
-  .go.line{background:var(--sheet);color:var(--ink)}
-  .go.line:hover{background:var(--ink);color:var(--sheet);border-color:var(--ink)}
+  .go.ghost{background:transparent;color:var(--sheet);border-color:var(--line)}
+  .go.ghost:hover{border-color:var(--mint);color:var(--mint)}
+  .go.dark{background:var(--ink);color:var(--sheet);border-color:var(--ink)}
+  .go.dark:hover{background:var(--brand);border-color:var(--brand);color:#fff}
 
   /* ---------- hero ---------- */
-  .hero{background-color:var(--brand);background-image:repeating-linear-gradient(to bottom,transparent 0 43px,var(--brand-deep) 43px 44px);border-bottom:2px solid var(--ink)}
-  .hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center;padding-top:66px;padding-bottom:76px}
-  .hero h1{font-size:clamp(2.5rem,6vw,4.6rem);margin-bottom:22px}
-  .hero p{font-size:1.14rem;color:#2c3550;max-width:33em;font-weight:500}
-  .hero .acts{display:flex;gap:12px;flex-wrap:wrap;margin-top:32px}
-  mark{background:var(--sheet);color:inherit;padding:1px 5px;box-shadow:2px 2px 0 var(--ink)}
-
-  /* ---------- tear-off calendar ---------- */
-  .cal{perspective:1200px;justify-self:center;width:min(360px,100%)}
-  .pad{position:relative;transform-style:preserve-3d;transition:transform .2s ease-out}
-  .binding{position:relative;z-index:3;height:34px;background:var(--ink);display:flex;justify-content:space-around;align-items:center;padding:0 34px}
-  .binding i{width:12px;height:12px;border-radius:50%;background:var(--paper)}
-  .stack{position:relative;height:392px}
-  .stack:before,.stack:after{content:"";position:absolute;left:0;right:0;top:0;height:100%;background:var(--sheet);border:2px solid var(--ink);border-top:0}
-  .stack:before{transform:translate(8px,8px);background:var(--ink)}
-  .stack:after{transform:translate(4px,4px);background:#edf1f4}
-  .sheet{position:absolute;inset:0;z-index:2;background:var(--sheet);border:2px solid var(--ink);border-top:0;padding:22px 26px 24px;display:flex;flex-direction:column;transform-origin:50% 0}
-  .sheet .label{font-weight:700;font-size:.95rem;display:flex;justify-content:space-between}
-  .sheet .label span:last-child{color:var(--soft);font-weight:500}
-  .sheet .big{font-size:13.5rem;text-align:center;margin:6px 0 2px;letter-spacing:-0.02em}
-  .sheet.red .big{color:var(--red)}
-  .sheet .note{border-top:2px solid var(--ink);padding-top:12px;font-size:1rem;min-height:4.7em}
-  .sheet .note b{display:block}
-  .falling{pointer-events:none;z-index:5}
-  .tabs{display:grid;grid-template-columns:repeat(10,1fr);gap:4px;margin-top:22px}
-  .tabs button{font:inherit;font-weight:700;height:38px;border:2px solid var(--ink);background:var(--sheet);color:var(--ink);cursor:pointer}
-  .tabs button:hover{background:var(--ink);color:var(--brand)}
-  .tabs button[aria-pressed="true"]{background:var(--ink);color:var(--sheet)}
-  .tabs button:last-child{color:var(--red)}
-  .tabs button:last-child[aria-pressed="true"]{background:var(--red);border-color:var(--red);color:var(--sheet)}
-  .hint{margin-top:10px;font-size:.88rem;color:#2c3550;text-align:center;font-weight:500}
+  .hero{position:relative;background:var(--ink);color:var(--sheet);border-bottom:1px solid var(--line);overflow:hidden}
+  .hero:before{content:"";position:absolute;inset:0;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:46px 46px;opacity:.22;mask-image:radial-gradient(circle at 30% 20%,#000,transparent 72%)}
+  .hero .wrap{position:relative;display:grid;grid-template-columns:1.02fr .98fr;gap:52px;align-items:center;padding:74px 24px 80px}
+  .hero h1{font-size:clamp(2.5rem,5.6vw,4.4rem);margin:16px 0 20px}
+  .hero h1 em{font-style:normal;color:var(--mint)}
+  .hero p.lead{font-size:1.16rem;color:#cfdcea;max-width:34em;font-weight:500}
+  .acts{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+  .trust{margin-top:34px;font-family:"JetBrains Mono",monospace;font-size:.78rem;letter-spacing:.08em;color:var(--dim);display:flex;gap:10px 18px;flex-wrap:wrap;align-items:center}
+  .trust b{color:#cfdcea;font-weight:500}
+  .frame{position:relative;background:var(--ink2);border:2px solid var(--line);box-shadow:12px 12px 0 rgba(0,0,0,.35);padding:12px}
+  .frame .cap{display:flex;justify-content:space-between;font-family:"JetBrains Mono",monospace;font-size:.72rem;color:var(--dim);padding:2px 4px 10px}
+  .frame .cap .dot{color:var(--mint)}
+  .frame img{display:block;width:100%;border:1px solid var(--line)}
+  .frame .tag{position:absolute;left:-2px;bottom:-16px;background:var(--mint);color:var(--ink);font-family:"JetBrains Mono",monospace;font-size:.72rem;font-weight:700;padding:5px 10px}
 
   /* ---------- sections ---------- */
-  .block{padding:84px 0 20px}
-  .block h2{font-size:clamp(1.9rem,4.4vw,3rem);margin-bottom:14px}
-  .block h2:before{content:"";display:block;width:54px;height:12px;background:var(--brand);border:2px solid var(--ink);margin-bottom:18px}
-  .block .intro{color:var(--soft);max-width:36em;margin-bottom:38px}
+  .block{padding:84px 0 24px}
+  .block h2{font-size:clamp(1.9rem,4.4vw,2.9rem);margin:10px 0 14px}
+  .block .intro{color:var(--soft);max-width:40em;margin-bottom:38px;font-size:1.05rem}
+  .mark:before{content:"";display:block;width:54px;height:10px;background:var(--brand);border:2px solid var(--ink);margin-bottom:16px}
 
-  .ledger{border-top:2px solid var(--ink)}
-  .row{display:grid;grid-template-columns:.9fr 1.2fr 1fr;gap:30px;padding:28px 0;border-bottom:1px solid var(--rule);align-items:start}
-  .row:last-child{border-bottom:2px solid var(--ink)}
-  .row h3{font-size:1.5rem}
-  .row p{color:var(--soft)}
-  .row ul{list-style:none;font-size:.96rem}
-  .row li{padding-left:20px;position:relative;margin-bottom:5px}
-  .row li:before{content:"";position:absolute;left:0;top:.42em;width:9px;height:9px;background:var(--brand);border:1.5px solid var(--ink)}
-  .row.first{background:var(--sheet);margin:0 -24px;padding-left:24px;padding-right:24px;box-shadow:inset 8px 0 0 var(--brand)}
-  .stackline{font-size:.92rem;color:var(--ink);font-weight:500}
+  /* flagship demo */
+  .demo{background:var(--ink);color:var(--sheet);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .demo .intro{color:#cfdcea}
+  .demo h2{color:var(--sheet)}
+  .demo .mark:before{border-color:var(--mint);background:var(--mint)}
+  .demos{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-bottom:34px}
+  .demos figure{background:var(--ink2);border:2px solid var(--line);padding:12px}
+  .demos img{display:block;width:100%;border:1px solid var(--line)}
+  .demos figcaption{font-family:"JetBrains Mono",monospace;font-size:.78rem;color:var(--dim);padding:10px 4px 2px}
+  .demos figcaption b{color:var(--mint);font-weight:500}
+  .pipe{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border:2px solid var(--line);background:var(--ink2)}
+  .pipe li{list-style:none;padding:22px;border-right:2px solid var(--line);counter-increment:st}
+  .pipe li:last-child{border-right:0}
+  .pipe li .n{font-family:"JetBrains Mono",monospace;color:var(--mint);font-size:.82rem;letter-spacing:.1em}
+  .pipe li h3{font-size:1.1rem;margin:8px 0 6px;color:var(--sheet)}
+  .pipe li p{color:var(--dim);font-size:.93rem}
+  .demo .acts{margin-top:30px}
 
-  /* founder */
-  .who{display:grid;grid-template-columns:260px 1fr;gap:54px;align-items:center}
-  .photo{position:relative;transform:rotate(-2.5deg);background:var(--sheet);padding:12px 12px 16px;border:2px solid var(--ink);box-shadow:8px 8px 0 var(--brand-deep)}
+  /* capabilities */
+  .caps{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+  .cap{background:var(--sheet);border:2px solid var(--ink);padding:28px;transition:transform .15s,box-shadow .15s}
+  .cap:hover{transform:translate(-3px,-3px);box-shadow:7px 7px 0 var(--brand)}
+  .cap .ico{display:inline-grid;place-items:center;width:50px;height:50px;background:var(--brand);color:var(--mint);margin-bottom:14px}
+  .cap h3{font-size:1.3rem;margin-bottom:8px}
+  .cap p{color:var(--soft);font-size:.99rem}
+  .cap ul{list-style:none;margin-top:14px;font-size:.92rem;font-family:"JetBrains Mono",monospace;color:var(--ink)}
+  .cap li{padding-left:18px;position:relative;margin-bottom:5px}
+  .cap li:before{content:"";position:absolute;left:0;top:.5em;width:8px;height:8px;background:var(--mint);border:1.5px solid var(--ink)}
+
+  /* nvidia strip */
+  .stack-strip{background:var(--ink2);color:var(--dim);border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-top:84px}
+  .stack-strip .wrap{display:flex;align-items:center;gap:14px 34px;flex-wrap:wrap;padding:30px 24px}
+  .stack-strip .lab{font-family:"JetBrains Mono",monospace;font-size:.78rem;letter-spacing:.1em;color:var(--mint);text-transform:uppercase}
+  .stack-strip b{color:#cfdcea;font-weight:600;font-size:1.02rem}
+
+  /* work / proof */
+  .cases{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .case{background:var(--sheet);border:2px solid var(--ink);padding:24px;transition:transform .15s,box-shadow .15s}
+  .case:hover{transform:translate(-3px,-3px);box-shadow:6px 6px 0 var(--brand)}
+  .case .ico{display:inline-grid;place-items:center;width:46px;height:46px;background:var(--brand);color:var(--mint);margin-bottom:12px}
+  .case h3{font-size:1.18rem;margin-bottom:8px}
+  .case p{color:var(--soft);font-size:.96rem}
+  .case .stackline{margin-top:12px;font-family:"JetBrains Mono",monospace;font-size:.82rem;color:var(--ink)}
+
+  /* about */
+  .tint{background:#e2ebe8;border-top:2px solid var(--ink);border-bottom:2px solid var(--ink);margin-top:84px;padding-bottom:84px}
+  .team{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-bottom:46px}
+  .team h3{font-size:1.1rem;margin-bottom:8px;padding-top:14px;border-top:4px solid var(--brand)}
+  .team p{color:var(--soft);font-size:.96rem}
+  .who{display:grid;grid-template-columns:250px 1fr;gap:48px;align-items:center}
+  .photo{position:relative;transform:rotate(-2.5deg);background:var(--sheet);padding:12px 12px 16px;border:2px solid var(--ink);box-shadow:8px 8px 0 var(--brand)}
   .photo img{display:block;width:100%;aspect-ratio:1;object-fit:cover}
-  .photo:before{content:"";position:absolute;top:-14px;left:50%;width:92px;height:26px;margin-left:-46px;background:var(--brand);border:1.5px solid var(--ink);transform:rotate(3deg)}
+  .photo:before{content:"";position:absolute;top:-14px;left:50%;width:92px;height:26px;margin-left:-46px;background:var(--mint);border:1.5px solid var(--ink);transform:rotate(3deg)}
+  .who .name{font-size:1.5rem}
   .who p{color:var(--soft);max-width:34em;margin-top:12px}
-  .facts{display:flex;gap:40px;flex-wrap:wrap;margin-top:26px}
-  .facts div{font-size:.93rem;color:var(--soft);max-width:11em}
-  .facts .num{display:block;font-size:3.6rem;color:var(--ink)}
+  .facts{display:flex;gap:38px;flex-wrap:wrap;margin-top:24px}
+  .facts div{font-size:.92rem;color:var(--soft);max-width:11em}
+  .facts .num{display:block;font-family:"Big Shoulders Display",sans-serif;font-weight:900;font-size:3.4rem;line-height:.9;color:var(--ink)}
+
+  /* services (demoted) */
+  .also .intro{max-width:44em}
+  .alsogrid{display:grid;grid-template-columns:1.1fr 1fr;gap:22px}
+  .panel{background:var(--sheet);border:2px solid var(--ink);padding:26px}
+  .panel h3{font-size:1.2rem;margin-bottom:8px}
+  .panel p{color:var(--soft);font-size:.96rem}
+  .panel ul{list-style:none;margin-top:14px;columns:2;font-size:.93rem}
+  .panel li{padding-left:16px;position:relative;margin-bottom:6px;break-inside:avoid}
+  .panel li:before{content:"";position:absolute;left:0;top:.5em;width:7px;height:7px;background:var(--brand);border:1.5px solid var(--ink)}
+  .panel .links{margin-top:16px;display:flex;flex-wrap:wrap;gap:8px 18px}
+  .panel .links a{font-weight:700;font-size:.94rem;color:var(--brand);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}
+  .panel .links a:hover{color:var(--ink)}
 
   /* contact */
-  .ask{margin-top:84px;background:var(--brand);color:var(--ink);border-top:2px solid var(--ink)}
-  .ask .wrap{padding-top:78px;padding-bottom:78px}
-  .ask h2{font-size:clamp(2rem,5.2vw,3.7rem);max-width:15em}
-  .ask p{color:#2c3550;font-weight:500;max-width:34em;margin:20px 0 30px}
-  .ask a.mail{font-weight:800;font-stretch:112%;font-size:clamp(1.3rem,3.6vw,2.2rem);color:var(--ink);text-decoration:underline;text-decoration-color:var(--red);text-decoration-thickness:4px;text-underline-offset:8px}
-  .ask a.mail:hover{color:var(--red)}
-  footer{background:var(--ink);color:#93a0b8;font-size:.88rem;border-top:1px solid #2b3a5e}
-  footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-top:20px;padding-bottom:26px}
-
-
-  /* ---------- green brand surfaces: light text on the deep green ---------- */
-  .bar{color:var(--sheet)}
-  .bar .menu a:hover{border-color:var(--mint)}
-  .bar .go{background:var(--mint);border-color:var(--mint);color:var(--ink)}
-  .bar .go:hover{background:var(--sheet);border-color:var(--sheet);color:var(--ink)}
-  .brand .chip{color:var(--ink);box-shadow:3px 3px 0 var(--mint)}
-  .brand .chip.is-ten{color:var(--brand)}
-  .hero{color:var(--sheet)}
-  .hero p{color:#d3e8e0}
-  .hero mark{background:var(--mint);color:var(--ink);box-shadow:none}
-  .hero .go{background:var(--mint);border-color:var(--mint);color:var(--ink)}
-  .hero .go:hover{background:var(--sheet);border-color:var(--sheet)}
-  .hero .go.line{background:transparent;color:var(--sheet);border-color:var(--sheet)}
-  .hero .go.line:hover{background:var(--sheet);color:var(--ink)}
-  .hero .hint{color:#d3e8e0}
-  .sheet{color:var(--ink)}
-  .tabs button:hover{background:var(--mint);color:var(--ink)}
-  .tabs button:last-child{color:var(--brand)}
-  .tabs button:last-child[aria-pressed="true"]{background:var(--mint);border-color:var(--ink);color:var(--ink)}
-  .row li:before{background:var(--mint)}
-  .row.first{box-shadow:inset 8px 0 0 var(--brand)}
-  .block h2:before{background:var(--mint)}
-  .photo:before{background:var(--mint)}
-  .photo{box-shadow:8px 8px 0 var(--brand)}
-  .ask{color:var(--sheet)}
-  .ask p{color:#d3e8e0}
-  .ask a.mail{color:var(--sheet);text-decoration-color:var(--mint)}
+  .ask{background:var(--ink);color:var(--sheet);border-top:1px solid var(--line);margin-top:84px}
+  .ask .wrap{padding:78px 24px}
+  .ask h2{font-size:clamp(2rem,5vw,3.5rem);max-width:16em}
+  .ask p{color:#cfdcea;font-weight:500;max-width:36em;margin:20px 0 28px}
+  .ask a.mail{font-weight:800;font-stretch:112%;font-size:clamp(1.3rem,3.6vw,2.1rem);color:var(--sheet);text-decoration:underline;text-decoration-color:var(--mint);text-decoration-thickness:4px;text-underline-offset:8px}
   .ask a.mail:hover{color:var(--mint)}
-  a:focus-visible,button:focus-visible{outline-color:var(--mint)}
-  .go:hover{background:var(--brand);border-color:var(--brand)}
-
-  /* ---------- service picker ---------- */
-  .picker{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
-  .picker button{font:inherit;font-weight:700;font-size:.95rem;padding:9px 16px;border:2px solid var(--ink);background:var(--sheet);color:var(--ink);cursor:pointer;transition:background .15s,color .15s}
-  .picker button:hover{background:var(--mint)}
-  .picker button[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:var(--sheet)}
-  .count{font-size:.9rem;color:var(--soft);margin-bottom:18px;min-height:1.4em}
-  .row[hidden]{display:none}
-
-  /* ---------- company-site components ---------- */
-  .tint{background:#e2ebe8;border-top:2px solid var(--ink);border-bottom:2px solid var(--ink);margin-top:84px;padding-bottom:84px}
-  .tint + .block{padding-top:84px}
-  .wrap.narrow{max-width:820px}
-  .ico{display:inline-grid;place-items:center;width:52px;height:52px;background:var(--brand);color:var(--mint);margin-bottom:16px}
-  .svcgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-  .svc,.case,.pkg{background:var(--sheet);border:2px solid var(--ink);padding:26px;transition:transform .15s,box-shadow .15s}
-  .svc:hover,.case:hover{transform:translate(-3px,-3px);box-shadow:6px 6px 0 var(--brand)}
-  .svc[hidden]{display:none}
-  .svc h3,.case h3,.pkg h3{font-size:1.25rem;margin-bottom:8px}
-  .svc p,.case p,.pkg p{color:var(--soft);font-size:.97rem}
-  .svc ul,.pkg ul{list-style:none;margin-top:14px;font-size:.93rem}
-  .svc li,.pkg li{padding-left:20px;position:relative;margin-bottom:5px}
-  .svc li:before,.pkg li:before{content:"";position:absolute;left:0;top:.42em;width:9px;height:9px;background:var(--mint);border:1.5px solid var(--ink)}
-  .pk{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;align-items:stretch}
-  .pkg{display:flex;flex-direction:column;position:relative}
-  .pkg .when{font-weight:600;color:var(--ink)}
-  .pkg ul{flex:1;margin-bottom:22px}
-  .pkg .go{text-align:center}
-  .pkg.main{background:var(--brand);color:var(--sheet);box-shadow:8px 8px 0 var(--ink)}
-  .pkg.main p,.pkg.main .when{color:#d3e8e0}
-  .pkg.main .ico{background:var(--mint);color:var(--ink)}
-  .pkg.main .go{background:var(--mint);border-color:var(--mint);color:var(--ink)}
-  .pkg.main .go:hover{background:var(--sheet);border-color:var(--sheet)}
-  .flag{position:absolute;top:-14px;right:16px;background:var(--mint);color:var(--ink);border:2px solid var(--ink);font-size:.8rem;font-weight:700;padding:3px 10px}
-  .steps{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:0;counter-reset:st;border:2px solid var(--ink);background:var(--sheet)}
-  .steps li{padding:26px;border-right:2px solid var(--ink);counter-increment:st}
-  .steps li:last-child{border-right:0}
-  .steps li:before{content:counter(st);font-family:"Big Shoulders Display",sans-serif;font-weight:900;font-size:3rem;line-height:1;color:var(--brand);display:block;margin-bottom:10px}
-  .steps h3{font-size:1.2rem;margin-bottom:6px}
-  .steps p{color:var(--soft);font-size:.96rem}
-  .why{display:grid;grid-template-columns:repeat(4,1fr);gap:28px}
-  .why h3{font-size:1.12rem;margin-bottom:8px;padding-top:14px;border-top:4px solid var(--brand)}
-  .why p{color:var(--soft);font-size:.96rem}
-  .cases{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-  .case .stackline{margin-top:12px}
-  .case .links{margin-top:14px;display:flex;flex-wrap:wrap;gap:8px 18px}
-  .case .links a{font-weight:700;font-size:.95rem;color:var(--brand);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}
-  .case .links a:hover{color:var(--ink)}
-  .case.toolask{grid-column:1/-1;display:grid;grid-template-columns:auto 1fr auto;column-gap:22px;align-items:center}
-  .case.toolask .ico{grid-row:1/3;margin-bottom:0}
-  .case.toolask h3{grid-column:2;margin-bottom:4px}
-  .case.toolask p{grid-column:2}
-  .case.toolask .links{grid-column:3;grid-row:1/3;margin-top:0}
-  @media (max-width:700px){.case.toolask{display:block}.case.toolask .ico{margin-bottom:16px}.case.toolask h3{margin-bottom:8px}.case.toolask .links{margin-top:14px}}
-  .team{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-bottom:44px}
-  .team h3{font-size:1.12rem;margin-bottom:8px;padding-top:14px;border-top:4px solid var(--brand)}
-  .team p{color:var(--soft);font-size:.96rem}
-  .who{margin-top:8px}
-  .who .name{font-size:1.6rem}
-  .faq{border-top:2px solid var(--ink)}
-  .q{border-bottom:2px solid var(--ink)}
-  .q button{width:100%;display:flex;justify-content:space-between;gap:20px;text-align:left;font:inherit;font-weight:700;font-size:1.08rem;color:var(--ink);background:none;border:0;padding:20px 0;cursor:pointer}
-  .q button span{font-size:1.5rem;line-height:1;color:var(--brand);transition:transform .2s}
-  .q button[aria-expanded="true"] span{transform:rotate(45deg)}
-  .q .a{overflow:hidden}
-  .q .a p{color:var(--soft);padding:0 0 20px;max-width:40em}
-  .ask{margin-top:0}
-  .fcols{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:34px;padding-top:44px!important;padding-bottom:30px!important}
+  footer{background:#0A1420;color:var(--dim);font-size:.88rem;border-top:1px solid var(--line)}
+  .fcols{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:34px;padding:44px 24px 28px}
   .fcols strong{display:block;color:var(--sheet);margin-bottom:10px;font-stretch:112%}
-  .fcols a,.fcols span{display:block;color:#93a0b8;text-decoration:none;margin-bottom:6px}
+  .fcols a,.fcols span{display:block;color:var(--dim);text-decoration:none;margin-bottom:6px}
   .fcols a:hover{color:var(--mint)}
-  .fcols p{max-width:22em}
+  .fcols p{max-width:24em}
   .fcols a.flogo{display:flex;align-items:center;gap:12px;margin-bottom:14px}
-  .fcols a.flogo strong{margin:0;font-size:1.15rem}
-  .fcols a.flogo img{border:2px solid var(--mint)}
-  footer .fine{border-top:1px solid #2b3a5e}
-  @media (max-width:980px){.cases{grid-template-columns:repeat(2,1fr)}.svcgrid{grid-template-columns:repeat(2,1fr)}.why{grid-template-columns:repeat(2,1fr)}.steps{grid-template-columns:repeat(2,1fr)}.steps li:nth-child(2){border-right:0}.steps li:nth-child(-n+2){border-bottom:2px solid var(--ink)}}
-  @media (max-width:700px){.team{grid-template-columns:1fr}.svcgrid,.pk,.cases,.why,.fcols{grid-template-columns:1fr}.steps{grid-template-columns:1fr}.steps li{border-right:0;border-bottom:2px solid var(--ink)}.steps li:last-child{border-bottom:0}.pkg.main{order:-1}}
+  .fcols a.flogo strong{margin:0;font-size:1.12rem}
+  .fine{border-top:1px solid var(--line);padding:18px 24px}
+  .fine .wrap{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;padding:0}
 
+  /* reveal */
+  .rise{opacity:0;transform:translateY(16px)}
+  .rise.in{opacity:1;transform:none;transition:opacity .5s ease,transform .5s ease}
+
+  @media (max-width:980px){
+    .caps,.alsogrid{grid-template-columns:1fr}
+    .cases{grid-template-columns:repeat(2,1fr)}
+    .demos{grid-template-columns:1fr}
+    .pipe{grid-template-columns:1fr 1fr}.pipe li:nth-child(2){border-right:0}.pipe li:nth-child(-n+2){border-bottom:2px solid var(--line)}
+    .team{grid-template-columns:1fr}
+  }
   @media (max-width:860px){
     .menu{display:none}
-    .hero .wrap{grid-template-columns:1fr;padding-top:44px;padding-bottom:54px;gap:40px}
-    .row{grid-template-columns:1fr;gap:10px;padding:24px 0}
-    .who{grid-template-columns:1fr;gap:34px}
-    .photo{max-width:220px}
-    .sheet .big{font-size:11.5rem}
-    .stack{height:360px}
-    .block{padding-top:60px}
+    .hero .wrap{grid-template-columns:1fr;gap:40px;padding-top:48px;padding-bottom:56px}
+    .who{grid-template-columns:1fr;gap:34px}.photo{max-width:220px}
+    .panel ul{columns:1}
+    .cases{grid-template-columns:1fr}
   }
-  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.pad{transition:none}}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.rise{opacity:1;transform:none}}
 </style>
 </head>
 <body>
@@ -249,418 +193,240 @@
 <header class="bar">
   <div class="wrap">
     <nav>
-      <a class="brand" href="#top"><span class="chip num" id="chip">1</span>Tenth Day Labs</a>
+      <a class="brand" href="#top"><img src="assets/logo-mark.svg" alt="">Tenth Day Labs</a>
       <div class="menu">
-        <a href="#services">Services</a>
-        <a href="#packages">Packages</a>
-        <a href="#process">How we work</a>
-        <a href="#tools">Open source</a>
-        <a href="#work">Past work</a>
+        <a href="#demo">Demo</a>
+        <a href="#capabilities">What we build</a>
+        <a href="#work">Work</a>
         <a href="#about">About</a>
+        <a href="#also">Software</a>
       </div>
-      <a class="go slim" href="#contact">Contact us</a>
+      <a class="go slim" href="#contact">Talk to us</a>
     </nav>
   </div>
 </header>
 
 <main id="top">
-  <div class="hero">
+  <section class="hero">
     <div class="wrap">
       <div>
-        <h1>A working AI prototype on the tenth day.</h1>
-        <p>We build AI assistants and automation, for voice and for text. Tell us the problem, and ten days later you get <mark>software that runs</mark>, a demo video and a plain report on what it takes to go live. Fixed scope, fixed price.</p>
+        <p class="eyebrow">Physical AI · NVIDIA Isaac Sim · Edge</p>
+        <h1>We build robot perception and <em>prove it in simulation.</em></h1>
+        <p class="lead">Tenth Day Labs is a physical AI studio. We build perception and robotics systems, then test them inside NVIDIA Isaac Sim against known ground truth, so they work before they ever touch the real world.</p>
         <div class="acts">
-          <a class="go" href="#contact">Start a 10-day prototype</a>
-          <a class="go line" href="#work">See past work</a>
+          <a class="go" href="#demo">See the demo</a>
+          <a class="go ghost" href="#contact">Start a project</a>
+        </div>
+        <div class="trust">
+          <span class="dot" style="color:var(--mint)">●</span><b>Isaac Sim</b> · <b>Isaac ROS</b> · <b>Omniverse</b> · <b>Jetson</b> · <b>TensorRT</b>
         </div>
       </div>
+      <div class="frame">
+        <div class="cap"><span>onboard camera · ground truth</span><span class="dot">● live sim</span></div>
+        <img src="assets/robot-perceive.gif" alt="A robot's camera view beside its pixel-perfect ground-truth labels, generated in NVIDIA Isaac Sim">
+        <span class="tag">warehouse-sim · Isaac Sim</span>
+      </div>
+    </div>
+  </section>
 
-      <div class="cal">
-        <div class="pad" id="pad">
-          <div class="binding"><i></i><i></i><i></i><i></i><i></i><i></i></div>
-          <div class="stack" id="stack">
-            <div class="sheet" id="sheet">
-              <div class="label"><span>Day</span><span id="phase">Plan</span></div>
-              <div class="big num" id="big">1</div>
-              <div class="note" id="note"></div>
-            </div>
-          </div>
-        </div>
-        <div class="tabs" id="tabs" role="group" aria-label="Pick a day to see what happens"></div>
-        <p class="hint">Pick a day to see what happens on it.</p>
+  <!-- ===================== FLAGSHIP DEMO ===================== -->
+  <section class="demo" id="demo">
+    <div class="block wrap">
+      <p class="eyebrow">Flagship build</p>
+      <div class="mark"></div>
+      <h2>From a drawing to a tested robot.</h2>
+      <p class="intro">A warehouse floor plan goes in. A robot comes out, driving the aisles in NVIDIA Isaac Sim, seeing racks, floor and walls through an onboard camera, and scored against the plan's own labels. The whole scene, and its ground truth, is generated from the drawing. No hand-labelling.</p>
+      <div class="demos">
+        <figure class="rise">
+          <img src="assets/robot-drive.gif" alt="A four-wheeled robot driving down a warehouse aisle in simulation">
+          <figcaption><b>Drive</b> — a physics robot drives a warehouse built from a floor plan.</figcaption>
+        </figure>
+        <figure class="rise">
+          <img src="assets/robot-perceive.gif" alt="The robot's camera view beside the ground-truth segmentation labels">
+          <figcaption><b>Perceive</b> — its camera view (left) vs pixel-perfect ground-truth labels (right).</figcaption>
+        </figure>
       </div>
+      <ol class="pipe rise">
+        <li><div class="n">01 / DRAW</div><h3>Floor plan to USD</h3><p>Our SheetZero tool exports a labelled 3D warehouse: every rack, door and wall tagged.</p></li>
+        <li><div class="n">02 / SIMULATE</div><h3>Drive it in Isaac Sim</h3><p>A torque-driven robot with real wheel physics runs the aisles under NVIDIA PhysX.</p></li>
+        <li><div class="n">03 / PERCEIVE</div><h3>See through its camera</h3><p>An onboard camera renders what the robot sees, frame by frame, as it moves.</p></li>
+        <li><div class="n">04 / SCORE</div><h3>Check against ground truth</h3><p>Perception is measured against the drawing's own labels — found before deployment, not after.</p></li>
+      </ol>
+      <div class="acts">
+        <a class="go" href="https://github.com/tenthdaylabs/warehouse-sim">Code on GitHub</a>
+        <a class="go ghost" href="#contact">Build one for your site</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== CAPABILITIES ===================== -->
+  <section class="block" id="capabilities">
+    <div class="wrap">
+      <p class="eyebrow">What we build</p>
+      <div class="mark"></div>
+      <h2>Physical AI, end to end.</h2>
+      <p class="intro">Perception that runs on real hardware, simulation that proves it first, and the deployment to put it on devices in the field.</p>
+      <div class="caps">
+        <article class="cap rise">
+          <span class="ico"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></span>
+          <h3>Robot & scene perception</h3>
+          <p>Detection, segmentation, tracking and measurement from cameras and depth — the vision a machine needs to act in the physical world.</p>
+          <ul><li>object detection & tracking</li><li>semantic segmentation</li><li>counting & measurement</li></ul>
+        </article>
+        <article class="cap rise">
+          <span class="ico"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><path d="M3 7l9-4 9 4-9 4-9-4z"/><path d="M3 7v10l9 4 9-4V7M12 11v10"/></svg></span>
+          <h3>Simulation & synthetic data</h3>
+          <p>Digital twins and labelled training data in NVIDIA Isaac Sim and Omniverse Replicator — pixel-perfect ground truth, generated, not drawn by hand.</p>
+          <ul><li>Isaac Sim digital twins</li><li>Replicator synthetic data</li><li>sim scenes from your drawings</li></ul>
+        </article>
+        <article class="cap rise">
+          <span class="ico"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M1 9h3M1 15h3M20 9h3M20 15h3"/></svg></span>
+          <h3>Edge AI deployment</h3>
+          <p>Models optimised to run in real time on-device, on NVIDIA Jetson, and managed across fleets of hundreds of devices in the field.</p>
+          <ul><li>Jetson & TensorRT</li><li>real-time on-device inference</li><li>fleet rollout & monitoring</li></ul>
+        </article>
+        <article class="cap rise">
+          <span class="ico"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><path d="M12 3l8 3v6c0 5-3 8-8 9-5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></span>
+          <h3>Validation & sim-to-real</h3>
+          <p>We score perception against the simulator's ground truth and surface failure cases before anything ships. You see the number, not a promise.</p>
+          <ul><li>ground-truth scoring</li><li>failure-case discovery</li><li>test before deploy</li></ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <div class="stack-strip">
+    <div class="wrap">
+      <span class="lab">Built on NVIDIA</span>
+      <b>Isaac Sim</b><b>Isaac ROS</b><b>Omniverse Replicator</b><b>Jetson</b><b>TensorRT</b><b>CUDA</b>
     </div>
   </div>
 
-  <section class="block" id="services">
-    <div class="wrap">
-      <h2>Services</h2>
-      <p class="intro">AI assistants and automation for every part of the business, in voice and in text. Pick an area to see what we build for it.</p>
-      <div class="picker" id="picker" role="group" aria-label="Show services for one part of the business"><button type="button" data-pick="everything" aria-pressed="true">All services</button><button type="button" data-pick="service" aria-pressed="false">Customer service</button><button type="button" data-pick="sales" aria-pressed="false">Sales and marketing</button><button type="button" data-pick="finance" aria-pressed="false">Finance and admin</button><button type="button" data-pick="hr" aria-pressed="false">HR</button><button type="button" data-pick="ops" aria-pressed="false">Operations</button><button type="button" data-pick="eng" aria-pressed="false">Engineering</button></div>
-      <p class="count" id="count" aria-live="polite"></p>
-      <div class="svcgrid" id="ledger">
-        <article class="svc" data-fn="service sales">
-          <span class="ico"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></span>
-          <h3>Voice assistants</h3>
-          <p>Answers the phone, talks naturally and hands over to a person when it should.</p>
-          <ul><li>Reception and call answering</li><li>Appointment booking and reminders</li><li>First-line support calls</li></ul>
-        </article>
-        <article class="svc" data-fn="service">
-          <span class="ico"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg></span>
-          <h3>Customer support assistants</h3>
-          <p>Chat support for your website, app or messaging channels, trained on your own content.</p>
-          <ul><li>Answers that show their sources</li><li>Order and account help</li><li>Clean handover to your staff</li></ul>
-        </article>
-        <article class="svc" data-fn="sales">
-          <span class="ico"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M4 20V4M4 20h16M8 16v-4M12 16V8M16 16v-7"/></svg></span>
-          <h3>Sales assistants</h3>
-          <p>Fast replies to new leads, follow-ups done for you, and a CRM that stays up to date.</p>
-          <ul><li>Lead qualification</li><li>Follow-ups and meeting booking</li><li>CRM notes written automatically</li></ul>
-        </article>
-        <article class="svc" data-fn="sales">
-          <span class="ico"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M4 20l4-1 11-11-3-3L5 16zM14 7l3 3"/></svg></span>
-          <h3>Marketing assistants</h3>
-          <p>First drafts and weekly numbers prepared in your brand's voice, for a person to approve.</p>
-          <ul><li>Content and campaign drafts</li><li>Product descriptions at scale</li><li>Performance summaries</li></ul>
-        </article>
-        <article class="svc" data-fn="finance">
-          <span class="ico"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6"/></svg></span>
-          <h3>Finance and bookkeeping</h3>
-          <p>Invoices, receipts and statements read and entered, with a review queue for doubtful cases.</p>
-          <ul><li>Invoices and purchase orders</li><li>Expense capture</li><li>Matching payments to records</li></ul>
-        </article>
-        <article class="svc" data-fn="hr">
-          <span class="ico"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3 3-5 6-5s6 2 6 5M16 5a3 3 0 0 1 0 6M18 15c2 1 3 3 3 5"/></svg></span>
-          <h3>HR and people assistants</h3>
-          <p>Answers for staff on policies and leave, and joining paperwork handled without chasing.</p>
-          <ul><li>Policy and benefits questions</li><li>Onboarding checklists</li><li>Interview scheduling</li></ul>
-        </article>
-        <article class="svc" data-fn="service hr ops">
-          <span class="ico"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M4 5h7a2 2 0 0 1 2 2v13a2 2 0 0 0-2-2H4zM20 5h-5a2 2 0 0 0-2 2"/><path d="M20 5v13h-5a2 2 0 0 0-2 2"/></svg></span>
-          <h3>Knowledge assistants</h3>
-          <p>Search and chat over your manuals, policies, tickets or code.</p>
-          <ul><li>Internal help desk</li><li>Training new staff</li><li>Answers limited by team</li></ul>
-        </article>
-        <article class="svc" data-fn="ops sales">
-          <span class="ico"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M13 3L5 14h6l-1 7 8-11h-6z"/></svg></span>
-          <h3>Agents that do the work</h3>
-          <p>Take actions in the tools you already use, with a person approving the steps that matter.</p>
-          <ul><li>CRM, email and calendar</li><li>Research and report drafting</li><li>Every action logged</li></ul>
-        </article>
-        <article class="svc" data-fn="ops finance">
-          <span class="ico"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><rect x="3" y="4" width="6" height="5"/><rect x="15" y="15" width="6" height="5"/><path d="M9 6.5h6v8.5"/></svg></span>
-          <h3>Workflow automation</h3>
-          <p>Repetitive back-office steps done by software, checked by people only where needed.</p>
-          <ul><li>Data entry between systems</li><li>Scheduled reports</li><li>Approvals and notifications</li></ul>
-        </article>
-        <article class="svc" data-fn="ops finance">
-          <span class="ico"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M6 3h8l4 4v14H6zM14 3v4h4M9 13h6M9 17h6"/></svg></span>
-          <h3>Document processing</h3>
-          <p>Pull the data out of forms, applications and contracts into your systems.</p>
-          <ul><li>Forms and applications</li><li>Contract summaries</li><li>Review step for low confidence</li></ul>
-        </article>
-        <article class="svc" data-fn="ops">
-          <span class="ico"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></span>
-          <h3>Image and video AI</h3>
-          <p>Software that looks at photos, scans or camera footage and tells you what it sees.</p>
-          <ul><li>Counting and measuring</li><li>Quality and condition checks</li><li>Cloud or small device</li></ul>
-        </article>
-        <article class="svc" data-fn="eng">
-          <span class="ico"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13 5l-2 14"/></svg></span>
-          <h3>AI inside your product</h3>
-          <p>Add an AI feature to the product you already sell, built and deployed by one team.</p>
-          <ul><li>Python and React, AWS or Azure</li><li>Usage and cost tracking</li><li>Tests that catch bad answers</li></ul>
-        </article>
-        <article class="svc" data-fn="eng">
-          <span class="ico"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><rect x="3" y="4" width="18" height="16"/><path d="M7 9l3 3-3 3M12 15h5"/></svg></span>
-          <h3>Coding assistants for teams</h3>
-          <p>AI coding tools set up properly for your developers, with access rules and spending limits.</p>
-          <ul><li>Tool setup and permissions</li><li>Spending limits and reports</li><li>Working sessions with your team</li></ul>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <section class="block tint" id="packages">
-    <div class="wrap">
-      <h2>Packages</h2>
-      <p class="intro">Three fixed packages, so you know what you get and what it costs before we start.</p>
-      <div class="pk">
-        <article class="pkg">
-          <span class="ico"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="M16 16l5 5"/></svg></span>
-          <h3>Starting-point review</h3>
-          <p class="when">When you are not sure where AI fits</p>
-          <ul><li>Interviews with your team</li><li>Ranked list of where AI pays back first</li><li>A costed plan for the first build</li></ul>
-          <a class="go line" href="#contact">Ask about a review</a>
-        </article>
-        <article class="pkg main">
-          <span class="flag">Start here</span>
-          <span class="ico"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><rect x="4" y="5" width="16" height="15"/><path d="M4 10h16M8 3v4M16 3v4"/></svg></span>
-          <h3>10-day prototype</h3>
-          <p class="when">When you have one problem worth testing</p>
-          <ul><li>Working software on your own data</li><li>Demo video for your team</li><li>The code, and a report on going live</li></ul>
-          <a class="go" href="#contact">Start a prototype</a>
-        </article>
-        <article class="pkg">
-          <span class="ico"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3 8-8 9-5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></span>
-          <h3>Care plan</h3>
-          <p class="when">When your assistant is live</p>
-          <ul><li>Monthly quality checks</li><li>Cost monitoring and alerts</li><li>Updates when your content changes</li></ul>
-          <a class="go line" href="#contact">Ask about care</a>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <section class="block" id="process">
-    <div class="wrap">
-      <h2>How we work</h2>
-      <p class="intro">Most of it happens in writing, so you are not pulled into meetings.</p>
-      <ol class="steps">
-        <li><h3>Brief</h3><p>You describe the problem and share sample data. We reply with scope and price.</p></li>
-        <li><h3>Plan</h3><p>We agree on one clear success test before any code is written.</p></li>
-        <li><h3>Build</h3><p>You get a written update every two days, with something to try.</p></li>
-        <li><h3>Hand over</h3><p>Working software, a demo video, the code and a plain report.</p></li>
-      </ol>
-    </div>
-  </section>
-
-  <section class="block tint" id="why">
-    <div class="wrap">
-      <h2>Why Tenth Day Labs</h2>
-      <div class="why">
-        <div><h3>You talk to the engineer</h3><p>No account managers. The person who writes to you is the person who builds it.</p></div>
-        <div><h3>Fixed scope, fixed price</h3><p>Agreed in writing before we start, so the bill holds no surprises.</p></div>
-        <div><h3>A person stays in control</h3><p>Assistants ask for approval on the steps that matter and log what they do.</p></div>
-        <div><h3>Honest results</h3><p>Every build is measured against a test you agreed to. If it falls short, the report says so.</p></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="block" id="tools">
-    <div class="wrap">
-      <h2>Open source tools</h2>
-      <p class="intro">Free tools for everyday business jobs. Each one runs on your own computer, is open source under the MIT licence, and comes with a demo on sample data. Every README says what the tool gets right and what it still gets wrong.</p>
-      <div class="cases">
-        <article class="case"><span class="ico"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M9 11h7M9 15h7"/></svg></span><h3>Invoice assistant</h3><p>Reads a supplier invoice, fills the accounts entry, checks the maths, and waits for a person to approve it.</p><p class="stackline">Python, FastAPI, PDF and photo invoices</p><p class="links"><a href="https://github.com/tenthdaylabs/invoice-assistant">Code on GitHub</a><a href="https://youtube.com/shorts/PbFyc8Vt36I">Watch the demo</a></p></article>
-        <article class="case"><span class="ico"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><rect x="3" y="5" width="18" height="14"/><path d="M3 7l9 6 9-6"/></svg></span><h3>Support inbox assistant</h3><p>Sorts customer emails and drafts replies from your own policy notes and order data. Every fact in a reply is checked, and a person approves. It never sends anything.</p><p class="stackline">Python, FastAPI, emails as files or a mailbox</p><p class="links"><a href="https://github.com/tenthdaylabs/support-inbox-assistant">Code on GitHub</a><a href="https://youtube.com/shorts/KmWoBozGD5M">Watch the demo</a></p></article>
-        <article class="case"><span class="ico"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><rect x="3" y="4" width="7" height="16"/><rect x="14" y="4" width="7" height="16"/><path d="M10 9h4M10 15h4"/></svg></span><h3>GSTR-2B reconciler</h3><p>Matches your purchase register against GSTR-2B in your browser. A person approves every near match, and it writes one Excel workbook for the month. Not yet run on a real portal download.</p><p class="stackline">Python, runs in your browser, Excel and JSON files</p><p class="links"><a href="https://github.com/tenthdaylabs/gst-2b-reconciler">Code on GitHub</a><a href="https://youtube.com/shorts/0sgk5T7J9Kg">Watch the demo</a></p></article>
-        <article class="case"><span class="ico"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M9 10h7M9 14h7M9 18h4"/></svg></span><h3>Bank statement ledger</h3><p>Turns bank statement PDFs into a ledger in your browser, with Excel, CSV and a Tally import file. Every statement comes with a proof that its balances add up, and a row that does not add up stops the export. It reads PDFs with text in them, not scanned ones. Not yet run on a real bank's PDF.</p><p class="stackline">Python, runs on your own computer, nothing is uploaded</p><p class="links"><a href="https://github.com/tenthdaylabs/bank-statement-ledger">Code on GitHub</a></p></article>
-        <article class="case"><span class="ico"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M3 20h18M5 20V9l7-5 7 5v11"/><rect x="10" y="13" width="4" height="7"/></svg></span><h3>SheetZero</h3><p>Concept 3D design of buildings and bridges. Type a few sizes and get a rule check, dimensioned plans, rough quantities and a model built in Blender. Concept models only. Not yet run by hand on Windows or macOS. It was called Draftworks until 10 December 2026, and the demo video still uses that name.</p><p class="stackline">Python, Blender 5.2, runs on your own computer</p><p class="links"><a href="https://github.com/tenthdaylabs/sheetzero">Code on GitHub</a><a href="https://youtu.be/7Txg27BzSYo">Watch the demo</a></p></article>
-        <article class="case toolask"><span class="ico"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><rect x="4" y="4" width="16" height="16"/><path d="M12 8v8M8 12h8"/></svg></span><h3>Ask for a tool or a feature</h3><p>Use them, improve them, or open an issue on GitHub to ask for a feature. If it makes sense, it gets built.</p><p class="links"><a href="https://github.com/tenthdaylabs">All tools on GitHub</a></p></article>
-      </div>
-    </div>
-  </section>
-
+  <!-- ===================== WORK / PROOF ===================== -->
   <section class="block" id="work">
     <div class="wrap">
-      <h2>Past work</h2>
-      <p class="intro">Tenth Day Labs is new. These are projects our founder designed and built before starting the studio. Client names are left out.</p>
+      <p class="eyebrow">Track record</p>
+      <div class="mark"></div>
+      <h2>Vision and edge AI, already shipped.</h2>
+      <p class="intro">Physical AI isn't new ground for us. These are systems our founder designed and built — cameras, edge devices and computer vision at real scale. Client names left out.</p>
       <div class="cases">
-        <article class="case"><span class="ico"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></span><h3>Load volume from one camera</h3><p>Estimates the volume of a forklift load from a single fixed camera and reports the result with an uncertainty range. Built and demoed in days.</p><p class="stackline">Python, OpenCV, browser demo</p></article>
-        <article class="case"><span class="ico"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M4 5h7a2 2 0 0 1 2 2v13a2 2 0 0 0-2-2H4zM20 5h-5a2 2 0 0 0-2 2"/><path d="M20 5v13h-5a2 2 0 0 0-2 2"/></svg></span><h3>AI documentation platform</h3><p>Writes and answers questions over large technical documentation, with streaming answers and separate data for each customer.</p><p class="stackline">RAG, FastAPI, React, PostgreSQL</p></article>
-        <article class="case"><span class="ico"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M13 3L5 14h6l-1 7 8-11h-6z"/></svg></span><h3>Fleet platform for 500+ AI devices</h3><p>One dashboard to monitor and update hundreds of edge devices, with staged updates and automatic rollback.</p><p class="stackline">React, Python, Kafka, AWS</p></article>
-        <article class="case"><span class="ico"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></span><h3>500-camera traffic enforcement</h3><p>Number plate reading on NVIDIA Jetson devices at the roadside, with the cloud side to manage cameras and review results.</p><p class="stackline">Computer vision, NVIDIA Jetson, edge AI</p></article>
-        <article class="case"><span class="ico"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><rect x="3" y="4" width="6" height="5"/><rect x="15" y="15" width="6" height="5"/><path d="M9 6.5h6v8.5"/></svg></span><h3>Accounting and online store kept in sync</h3><p>Customers, orders, products and shipments flow automatically between a desktop accounting system and an online store, with no retyping.</p><p class="stackline">System integration, SOAP and REST APIs</p></article>
-        <article class="case"><span class="ico"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13 5l-2 14"/></svg></span><h3>Online marketplace for collectors</h3><p>An e-commerce marketplace for coin collectors, designed, built and run by our founder. Live at numismarket.co.in.</p><p class="stackline">Full stack build, e-commerce</p></article>
+        <article class="case rise"><span class="ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></span><h3>500-camera traffic enforcement</h3><p>Number-plate reading on NVIDIA Jetson at the roadside, with a cloud side to manage the cameras and review results.</p><p class="stackline">computer vision · Jetson · edge</p></article>
+        <article class="case rise"><span class="ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><path d="M13 3L5 14h6l-1 7 8-11h-6z"/></svg></span><h3>Fleet platform for 500+ edge devices</h3><p>One dashboard to monitor and update hundreds of AI devices in the field, with staged updates and automatic rollback.</p><p class="stackline">React · Python · Kafka · AWS</p></article>
+        <article class="case rise"><span class="ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 9h18M8 13h2"/></svg></span><h3>Load volume from one camera</h3><p>Estimates the volume of a forklift load from a single fixed camera, and reports the result with an uncertainty range.</p><p class="stackline">OpenCV · single-camera geometry</p></article>
+        <article class="case rise"><span class="ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><path d="M3 20h18M5 20V9l7-5 7 5v11"/><rect x="10" y="13" width="4" height="7"/></svg></span><h3>SheetZero — plan to 3D</h3><p>Turns a few sizes into a dimensioned building and a 3D model in Blender. It now exports the labelled scenes our robots are tested in.</p><p class="stackline">Python · Blender · USD export</p></article>
+        <article class="case rise"><span class="ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><path d="M4 5h7a2 2 0 0 1 2 2v13a2 2 0 0 0-2-2H4zM20 5h-5a2 2 0 0 0-2 2v13a2 2 0 0 1 2-2h5z"/></svg></span><h3>AI knowledge platform</h3><p>Streaming answers over large technical documentation, with separate, isolated data for every customer.</p><p class="stackline">RAG · FastAPI · React · PostgreSQL</p></article>
+        <article class="case rise"><span class="ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><h3>Online marketplace, built & run</h3><p>A full e-commerce marketplace designed, built and operated end to end by our founder. Live at numismarket.co.in.</p><p class="stackline">full stack · e-commerce</p></article>
       </div>
     </div>
   </section>
 
+  <!-- ===================== ABOUT ===================== -->
   <section class="block tint" id="about">
-    <div class="wrap"><h2>About</h2><p class="intro">An engineer-led studio in Hyderabad, India, where senior engineering works alongside skilled AI agents. We work with companies worldwide.</p>
+    <div class="wrap">
+      <p class="eyebrow">The studio</p>
+      <div class="mark"></div>
+      <h2>Engineer-led, built for physical AI.</h2>
+      <p class="intro">A studio in Hyderabad, India, where senior engineering works alongside skilled AI agents. We work with companies worldwide.</p>
       <div class="team">
-        <div><h3>Senior engineering in charge</h3><p>Every project is designed, reviewed and signed off by an engineer with 13+ years of building software.</p></div>
-        <div><h3>AI agents on every build</h3><p>Our own AI agents write first drafts of code, run the tests, review changes and prepare the documentation. A person checks their work before it reaches you.</p></div>
-        <div><h3>Specialists when needed</h3><p>For larger projects we bring in trusted developers and designers, so the team fits the job.</p></div>
-      </div></div>
+        <div><h3>Senior engineering in charge</h3><p>Every project is designed, reviewed and signed off by an engineer with 13+ years building vision and edge AI systems.</p></div>
+        <div><h3>AI agents on every build</h3><p>Our own AI agents write first-draft code, run tests, review changes and prepare the write-up. A person checks their work before it reaches you.</p></div>
+        <div><h3>Specialists when needed</h3><p>For larger robotics and integration work we bring in trusted engineers, so the team fits the job.</p></div>
+      </div>
+    </div>
     <div class="wrap who">
       <div class="photo"><img src="assets/pradeep.jpg" alt="Pradeep Nagireddy, founder of Tenth Day Labs"></div>
       <div>
         <h3 class="name">Pradeep Nagireddy, founder</h3>
-        <p>Full stack and AI engineer based in Hyderabad, India. Joined an edge AI company as employee number 2 and led a team of 10 there while still writing code. Now a part-time PhD researcher in computer vision. He leads every project himself.</p>
+        <p>Full stack and AI engineer in Hyderabad. Joined an edge AI company as employee number 2 and led a team of 10 while still writing code — shipping computer vision on NVIDIA Jetson at the roadside and a platform for 500+ edge devices. Now a part-time PhD researcher in computer vision. He leads every project himself.</p>
         <div class="facts">
           <div><span class="num" data-count="13">13</span>years building software</div>
-          <div><span class="num" data-count="500">500</span>devices managed on one platform</div>
+          <div><span class="num" data-count="500">500</span>edge AI devices on one platform</div>
           <div><span class="num" data-count="10">10</span>engineers led</div>
         </div>
       </div>
     </div>
   </section>
 
-  
-  <section class="block" id="faq">
-    <div class="wrap narrow">
-      <h2>Common questions</h2>
-      <div class="faq" id="faqlist">
-<div class="q"><button type="button" aria-expanded="false">What does a 10-day prototype cost?<span aria-hidden="true">+</span></button><div class="a" hidden><p>It is a fixed price that depends on the problem. You get the price in writing, with the scope, before anything starts.</p></div></div>
-<div class="q"><button type="button" aria-expanded="false">Who owns the code?<span aria-hidden="true">+</span></button><div class="a" hidden><p>You do. The code and the prompts are handed over at the end.</p></div></div>
-<div class="q"><button type="button" aria-expanded="false">Is our data safe?<span aria-hidden="true">+</span></button><div class="a" hidden><p>We use only the data needed for the build, keep it in accounts you control where possible, and sign a confidentiality agreement on request.</p></div></div>
-<div class="q"><button type="button" aria-expanded="false">What if the prototype shows the idea does not work?<span aria-hidden="true">+</span></button><div class="a" hidden><p>Then you found out in ten days instead of six months. The report explains why and what would have to change.</p></div></div>
-<div class="q"><button type="button" aria-expanded="false">Do you work with companies outside India?<span aria-hidden="true">+</span></button><div class="a" hidden><p>Yes. Work is remote, in English, with written updates timed for your working day.</p></div></div>
+  <!-- ===================== SOFTWARE (demoted services) ===================== -->
+  <section class="block also" id="also">
+    <div class="wrap">
+      <p class="eyebrow">Also from the studio</p>
+      <div class="mark"></div>
+      <h2>AI software & automation.</h2>
+      <p class="intro">Physical AI is where we're heading. Alongside it, the studio still builds AI software — assistants, automation and document tools — and ships open-source tools you can use today.</p>
+      <div class="alsogrid">
+        <div class="panel">
+          <h3>Build & automation work</h3>
+          <p>AI features inside your product, assistants, and back-office automation — scoped and priced in writing before we start, with a person in control of the steps that matter.</p>
+          <ul>
+            <li>AI inside your product</li>
+            <li>Support & sales assistants</li>
+            <li>Document processing</li>
+            <li>Workflow automation</li>
+            <li>Knowledge assistants</li>
+            <li>Voice assistants</li>
+          </ul>
+          <div class="links"><a href="#contact">Start a project</a></div>
+        </div>
+        <div class="panel">
+          <h3>Open-source tools</h3>
+          <p>Free, MIT-licensed tools for everyday business jobs — each runs on your own computer with a demo on sample data.</p>
+          <div class="links">
+            <a href="https://github.com/tenthdaylabs/invoice-assistant">Invoice assistant</a>
+            <a href="https://github.com/tenthdaylabs/support-inbox-assistant">Support inbox</a>
+            <a href="https://github.com/tenthdaylabs/gst-2b-reconciler">GSTR-2B reconciler</a>
+            <a href="https://github.com/tenthdaylabs/bank-statement-ledger">Bank statement ledger</a>
+            <a href="https://github.com/tenthdaylabs">All on GitHub →</a>
+          </div>
+        </div>
       </div>
     </div>
   </section>
 
   <section class="ask" id="contact">
     <div class="wrap">
-      <h2>Send the problem. Get a plan in two working days.</h2>
-      <p>Write a few lines about what you want to build and what data you have. You get back the scope, the price and what you would see on day 10.</p>
-      <a class="mail" href="mailto:hello@tenthdaylabs.com?subject=10-day%20prototype">hello@tenthdaylabs.com</a>
+      <p class="eyebrow">Work with us</p>
+      <h2>Have a perception or robotics problem? Send it over.</h2>
+      <p>Tell us what you want a machine to see or do, and what footage, drawings or hardware you have. You get back an approach, a scope and what a first tested result would look like.</p>
+      <a class="mail" href="mailto:hello@tenthdaylabs.com?subject=Physical%20AI%20project">hello@tenthdaylabs.com</a>
     </div>
   </section>
 </main>
 
 <footer>
   <div class="wrap fcols">
-    <div><a class="flogo" href="#top"><img src="assets/logo-mark.svg" width="44" height="44" alt=""><strong>Tenth Day Labs</strong></a><p>AI assistants and automation, starting with a working prototype in 10 days.</p></div>
-    <div><strong>Services</strong><a href="#services">Voice assistants</a><a href="#services">Support and sales assistants</a><a href="#services">Workflow automation</a><a href="#services">AI inside your product</a></div>
-    <div><strong>Company</strong><a href="#packages">Packages</a><a href="#process">How we work</a><a href="#tools">Open source tools</a><a href="#work">Past work</a><a href="#about">About</a></div>
+    <div><a class="flogo" href="#top"><img src="assets/logo-mark.svg" width="42" height="42" alt=""><strong>Tenth Day Labs</strong></a><p>A physical AI studio. Robot perception and edge AI, proven in NVIDIA Isaac Sim before it ships.</p></div>
+    <div><strong>Build</strong><a href="#demo">Flagship demo</a><a href="#capabilities">Perception</a><a href="#capabilities">Simulation</a><a href="#capabilities">Edge AI</a></div>
+    <div><strong>Studio</strong><a href="#work">Work</a><a href="#about">About</a><a href="#also">AI software</a><a href="https://github.com/tenthdaylabs">Open source</a></div>
     <div><strong>Contact</strong><a href="mailto:hello@tenthdaylabs.com">hello@tenthdaylabs.com</a><span>Hyderabad, India</span></div>
   </div>
-  <div class="wrap fine"><span>© 2026 Tenth Day Labs</span></div>
+  <div class="fine"><div class="wrap"><span>© 2026 Tenth Day Labs</span><span class="mono">Physical AI · Isaac Sim · Edge</span></div></div>
 </footer>
 
 <script>
 (() => {
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const days = [
-    ['Plan',  'Kickoff.', 'We agree on one clear success test.'],
-    ['Plan',  'Plan in writing.', 'We check your sample data and confirm the scope.'],
-    ['Build', 'First rough version.', 'It runs end to end, even if it is ugly.'],
-    ['Build', 'Written update 1.', 'You get something to try yourself.'],
-    ['Build', 'Your real data.', 'The core logic works on real examples.'],
-    ['Build', 'Written update 2.', 'What works, what does not, what changed.'],
-    ['Build', 'The hard cases.', 'Edge cases and failure handling.'],
-    ['Build', 'Written update 3.', 'The interface is cleaned up.'],
-    ['Build', 'Final checks.', 'Tested against the success test. Demo video recorded.'],
-    ['Demo',  'Demo day.', 'Working software, video, code and the report.']
-  ];
 
-  const stack = document.getElementById('stack');
-  const sheet = document.getElementById('sheet');
-  const big = document.getElementById('big');
-  const note = document.getElementById('note');
-  const phase = document.getElementById('phase');
-  const tabs = document.getElementById('tabs');
-  const pad = document.getElementById('pad');
-  let current = 1;
-
-  function paint(d) {
-    const [p, title, text] = days[d - 1];
-    big.textContent = d;
-    phase.textContent = p;
-    note.innerHTML = '<b>' + title + '</b>' + text;
-    sheet.classList.toggle('red', d === 10);
-    [...tabs.children].forEach((b, i) => b.setAttribute('aria-pressed', String(i + 1 === d)));
-    current = d;
-  }
-
-  /* tear the top sheet off and let it fall, showing the next one underneath */
-  function tearTo(d, speed = 1) {
-    if (d === current) return Promise.resolve();
-    if (reduce) { paint(d); return Promise.resolve(); }
-    const ghost = sheet.cloneNode(true);
-    ghost.removeAttribute('id');
-    ghost.querySelectorAll('[id]').forEach(n => n.removeAttribute('id'));
-    ghost.classList.add('falling');
-    stack.appendChild(ghost);
-    paint(d);
-    const dir = Math.random() < 0.5 ? -1 : 1;
-    const anim = ghost.animate([
-      { transform: 'translate(0,0) rotate(0deg)', opacity: 1 },
-      { transform: `translate(${dir * 14}px,26px) rotate(${dir * 5}deg)`, opacity: 1, offset: 0.25 },
-      { transform: `translate(${dir * 90}px,460px) rotate(${dir * 24}deg)`, opacity: 0 }
-    ], { duration: 720 / speed, easing: 'cubic-bezier(.45,.02,.9,.5)' });
-    return anim.finished.then(() => ghost.remove());
-  }
-
-  days.forEach((_, i) => {
-    const b = document.createElement('button');
-    b.type = 'button';
-    b.textContent = i + 1;
-    b.setAttribute('aria-label', 'Day ' + (i + 1));
-    b.addEventListener('click', () => { auto = false; tearTo(i + 1); });
-    tabs.appendChild(b);
-  });
-  paint(1);
-
-  /* opening sequence: tear through the days once, land on day 10 */
-  let auto = true;
-  async function intro() {
-    await new Promise(r => setTimeout(r, 700));
-    for (let d = 2; d <= 10 && auto; d++) {
-      tearTo(d, 1.5);
-      await new Promise(r => setTimeout(r, d === 10 ? 0 : 230 + (d > 7 ? 140 : 0)));
-    }
-  }
-  if (reduce) paint(10); else intro();
-
-  /* the pad leans slightly toward the pointer */
-  if (!reduce && matchMedia('(pointer:fine)').matches) {
-    const cal = pad.parentElement;
-    cal.addEventListener('pointermove', e => {
-      const r = cal.getBoundingClientRect();
-      const x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
-      pad.style.transform = `rotateY(${x * 9}deg) rotateX(${-y * 7}deg)`;
-    });
-    cal.addEventListener('pointerleave', () => pad.style.transform = '');
-  }
-
-  /* the logo counts the days as you scroll; the bottom of the page is day 10 */
-  const chip = document.getElementById('chip');
-  function onScroll() {
-    const max = document.documentElement.scrollHeight - innerHeight;
-    const d = Math.min(10, Math.max(1, Math.floor((scrollY / Math.max(1, max)) * 10) + 1));
-    if (chip.textContent !== String(d)) { chip.textContent = d; chip.classList.toggle('is-ten', d === 10); }
-  }
-  addEventListener('scroll', onScroll, { passive: true });
-  onScroll();
-
-
-  /* show only the services for one part of the business */
-  const picker = document.getElementById('picker');
-  const svcRows = [...document.querySelectorAll('#ledger .svc')];
-  const countEl = document.getElementById('count');
-  function pick(key) {
-    let shown = 0;
-    svcRows.forEach(r => {
-      const tags = r.dataset.fn.split(' ');
-      const on = key === 'everything' || tags.includes(key);
-      if (on && r.hidden && !reduce) r.animate([{opacity:0,transform:'translateY(12px)'},{opacity:1,transform:'none'}],{duration:260,delay:shown*35,fill:'backwards',easing:'ease-out'});
-      r.hidden = !on; if (on) shown++;
-    });
-    [...picker.children].forEach(b => b.setAttribute('aria-pressed', String(b.dataset.pick === key)));
-    countEl.textContent = key === 'everything' ? svcRows.length + ' services' : shown + ' of ' + svcRows.length + ' services';
-  }
-  picker.addEventListener('click', e => { const b = e.target.closest('button'); if (b) pick(b.dataset.pick); });
-  pick('everything');
-
-
-  /* questions open and close */
-  document.getElementById('faqlist').addEventListener('click', e => {
-    const b = e.target.closest('button'); if (!b) return;
-    const a = b.nextElementSibling, open = b.getAttribute('aria-expanded') === 'true';
-    b.setAttribute('aria-expanded', String(!open));
-    if (open) { a.hidden = true; return; }
-    a.hidden = false;
-    if (!reduce) a.animate([{height:'0px',opacity:0},{height:a.scrollHeight+'px',opacity:1}],{duration:220,easing:'ease-out'});
-  });
-
-  /* founder numbers count up once when they come into view */
-  const counters = document.querySelectorAll('[data-count]');
+  /* reveal on scroll */
   if (!reduce && 'IntersectionObserver' in window) {
-    const io = new IntersectionObserver(entries => entries.forEach(en => {
+    const io = new IntersectionObserver((es) => es.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+    }), { threshold: 0.18 });
+    document.querySelectorAll('.rise').forEach(el => io.observe(el));
+  } else {
+    document.querySelectorAll('.rise').forEach(el => el.classList.add('in'));
+  }
+
+  /* founder numbers count up once in view */
+  if (!reduce && 'IntersectionObserver' in window) {
+    const io = new IntersectionObserver(es => es.forEach(en => {
       if (!en.isIntersecting) return;
       io.unobserve(en.target);
       const end = +en.target.dataset.count, t0 = performance.now();
-      (function tick(t) {
-        const k = Math.min(1, (t - t0) / 900), e = 1 - Math.pow(1 - k, 3);
-        en.target.textContent = Math.round(end * e);
-        if (k < 1) requestAnimationFrame(tick);
-      })(t0);
+      (function tick(t){ const k = Math.min(1,(t-t0)/900), e = 1-Math.pow(1-k,3);
+        en.target.textContent = Math.round(end*e); if (k<1) requestAnimationFrame(tick); })(t0);
     }), { threshold: 0.6 });
-    counters.forEach(c => io.observe(c));
+    document.querySelectorAll('[data-count]').forEach(c => io.observe(c));
   }
 })();
 </script>
