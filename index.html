@@ -4,186 +4,173 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tenth Day Labs | Physical AI, proven in simulation</title>
-<meta name="description" content="Tenth Day Labs is a physical AI studio. We build robot perception and edge AI, and prove it inside NVIDIA Isaac Sim against ground truth before it runs in the real world.">
+<meta name="description" content="Tenth Day Labs is a physical AI studio. We build robot perception and edge AI, and validate it inside NVIDIA Isaac Sim against ground truth before it runs in the real world.">
 <meta property="og:title" content="Tenth Day Labs — Physical AI">
-<meta property="og:description" content="Robot perception and edge AI, tested in NVIDIA Isaac Sim against ground truth before it ships.">
+<meta property="og:description" content="Robot perception and edge AI, validated in NVIDIA Isaac Sim against ground truth before it ships.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://tenthdaylabs.com/">
 <meta name="theme-color" content="#0E1A2B">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230B5D4B'/%3E%3Crect x='13' y='12' width='38' height='42' fill='%23FBFCFD' stroke='%2314213D' stroke-width='4'/%3E%3Crect x='11' y='10' width='42' height='12' fill='%2314213D'/%3E%3Crect x='21' y='28' width='6' height='20' fill='%230B5D4B'/%3E%3Crect x='32' y='28' width='13' height='20' rx='6.5' fill='none' stroke='%230B5D4B' stroke-width='5.5'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..800&family=Big+Shoulders+Display:wght@700;900&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
 <style>
   :root{
-    --ink:#0E1A2B;        /* deep navy — the lab */
-    --ink2:#13233B;       /* raised navy panel */
-    --paper:#EDF1F4;      /* cool light ground */
-    --sheet:#FBFCFD;      /* a card face */
-    --line:#24374F;       /* borders on dark */
-    --rule:#C3CEDA;       /* borders on light */
-    --soft:#566078;       /* secondary text on light */
-    --dim:#8FA3BC;        /* secondary text on dark */
-    --brand:#0B5D4B;      /* Tenth Day green */
-    --brand-deep:#0A5142;
-    --mint:#3DDC97;       /* signal mint */
+    --navy:#0E1A2B; --navy2:#17273B;
+    --ink:#101828; --body:#475467; --muted:#667085;
+    --line:#E4E9F0; --line-dk:#22344C;
+    --bg:#FFFFFF; --bg2:#F6F9FC;
+    --green:#0B5D4B; --green2:#0A5142; --mint:#3DDC97;
   }
   *{box-sizing:border-box;margin:0;padding:0}
   html{scroll-behavior:smooth}
-  body{background:var(--paper);color:var(--ink);font-family:"Archivo",system-ui,sans-serif;font-size:17px;line-height:1.55;overflow-x:hidden}
-  a{color:inherit}
-  a:focus-visible,button:focus-visible{outline:3px solid var(--mint);outline-offset:3px}
-  .wrap{max-width:1160px;margin:0 auto;padding:0 24px}
-  .wrap.narrow{max-width:860px}
-  h1,h2,h3{font-stretch:112%;font-weight:800;line-height:1.04;letter-spacing:-0.025em}
-  .mono{font-family:"JetBrains Mono",ui-monospace,monospace;font-weight:500}
-  .eyebrow{font-family:"JetBrains Mono",monospace;font-size:.82rem;letter-spacing:.14em;text-transform:uppercase;color:var(--mint)}
+  body{background:var(--bg);color:var(--body);font-family:"Archivo",system-ui,sans-serif;font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  a{color:inherit;text-decoration:none}
+  a:focus-visible,button:focus-visible{outline:2px solid var(--mint);outline-offset:3px}
+  .wrap{max-width:1160px;margin:0 auto;padding:0 28px}
+  .wrap.narrow{max-width:900px}
+  h1,h2,h3{color:var(--ink);font-weight:700;line-height:1.12;letter-spacing:-0.02em}
+  .eyebrow{font-family:"JetBrains Mono",monospace;font-size:.78rem;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--green)}
+  .mono{font-family:"JetBrains Mono",monospace}
+  .btn{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:.97rem;padding:12px 22px;border-radius:7px;border:1px solid transparent;transition:background .15s,border-color .15s,color .15s,transform .15s}
+  .btn.primary{background:var(--green);color:#fff}
+  .btn.primary:hover{background:var(--green2)}
+  .btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+  .btn.ghost:hover{border-color:var(--ink)}
+  .btn.mint{background:var(--mint);color:var(--navy)}
+  .btn.mint:hover{background:#2fcf88}
+  .btn.line-light{background:transparent;color:#fff;border-color:rgba(255,255,255,.28)}
+  .btn.line-light:hover{border-color:#fff}
 
-  /* ---------- nav ---------- */
-  .bar{position:sticky;top:0;z-index:30;background:rgba(14,26,43,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-  .bar nav{display:flex;align-items:center;justify-content:space-between;height:64px}
-  .brand{display:flex;align-items:center;gap:11px;text-decoration:none;font-weight:800;font-stretch:112%;font-size:1.05rem;color:var(--sheet)}
-  .brand img{display:block;width:34px;height:34px}
-  .menu{display:flex;gap:26px;font-size:.93rem;font-weight:500;color:var(--dim)}
-  .menu a{text-decoration:none;padding-bottom:3px;border-bottom:2px solid transparent}
-  .menu a:hover{color:var(--sheet);border-color:var(--mint)}
-  .go{display:inline-block;background:var(--mint);color:var(--ink);text-decoration:none;font-weight:700;padding:12px 20px;border:2px solid var(--mint);transition:background .15s,color .15s,transform .15s}
-  .go:hover{background:transparent;color:var(--mint);transform:translateY(-1px)}
-  .go.slim{padding:8px 15px;font-size:.92rem}
-  .go.ghost{background:transparent;color:var(--sheet);border-color:var(--line)}
-  .go.ghost:hover{border-color:var(--mint);color:var(--mint)}
-  .go.dark{background:var(--ink);color:var(--sheet);border-color:var(--ink)}
-  .go.dark:hover{background:var(--brand);border-color:var(--brand);color:#fff}
+  /* nav */
+  .bar{position:sticky;top:0;z-index:30;background:rgba(14,26,43,.9);backdrop-filter:blur(10px);border-bottom:1px solid var(--line-dk)}
+  .bar nav{display:flex;align-items:center;justify-content:space-between;height:66px}
+  .brand{display:flex;align-items:center;gap:11px;font-weight:700;font-size:1.04rem;color:#fff}
+  .brand img{width:32px;height:32px}
+  .menu{display:flex;gap:30px;font-size:.93rem;font-weight:500;color:#aebbcd}
+  .menu a:hover{color:#fff}
+  .bar .btn.mint{padding:9px 16px;font-size:.9rem}
 
-  /* ---------- hero ---------- */
-  .hero{position:relative;background:var(--ink);color:var(--sheet);border-bottom:1px solid var(--line);overflow:hidden}
-  .hero:before{content:"";position:absolute;inset:0;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:46px 46px;opacity:.22;mask-image:radial-gradient(circle at 30% 20%,#000,transparent 72%)}
-  .hero .wrap{position:relative;display:grid;grid-template-columns:1.02fr .98fr;gap:52px;align-items:center;padding:74px 24px 80px}
-  .hero h1{font-size:clamp(2.5rem,5.6vw,4.4rem);margin:16px 0 20px}
+  /* hero */
+  .hero{position:relative;background:var(--navy);color:#fff;overflow:hidden;border-bottom:1px solid var(--line-dk)}
+  .hero:before{content:"";position:absolute;inset:0;background-image:linear-gradient(var(--line-dk) 1px,transparent 1px),linear-gradient(90deg,var(--line-dk) 1px,transparent 1px);background-size:48px 48px;opacity:.5;mask-image:radial-gradient(130% 90% at 25% 10%,#000 20%,transparent 70%)}
+  .hero .wrap{position:relative;display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center;padding:86px 28px 92px}
+  .hero h1{color:#fff;font-size:clamp(2.4rem,5.2vw,3.9rem);font-weight:800;margin:18px 0 22px}
   .hero h1 em{font-style:normal;color:var(--mint)}
-  .hero p.lead{font-size:1.16rem;color:#cfdcea;max-width:34em;font-weight:500}
-  .acts{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
-  .trust{margin-top:34px;font-family:"JetBrains Mono",monospace;font-size:.78rem;letter-spacing:.08em;color:var(--dim);display:flex;gap:10px 18px;flex-wrap:wrap;align-items:center}
-  .trust b{color:#cfdcea;font-weight:500}
-  .frame{position:relative;background:var(--ink2);border:2px solid var(--line);box-shadow:12px 12px 0 rgba(0,0,0,.35);padding:12px}
-  .frame .cap{display:flex;justify-content:space-between;font-family:"JetBrains Mono",monospace;font-size:.72rem;color:var(--dim);padding:2px 4px 10px}
-  .frame .cap .dot{color:var(--mint)}
-  .frame img{display:block;width:100%;border:1px solid var(--line)}
-  .frame .tag{position:absolute;left:-2px;bottom:-16px;background:var(--mint);color:var(--ink);font-family:"JetBrains Mono",monospace;font-size:.72rem;font-weight:700;padding:5px 10px}
+  .hero .lead{font-size:1.15rem;color:#c5d2e2;max-width:33em}
+  .hero .acts{display:flex;gap:12px;flex-wrap:wrap;margin-top:34px}
+  .hero .trust{margin-top:40px;padding-top:24px;border-top:1px solid var(--line-dk);font-family:"JetBrains Mono",monospace;font-size:.78rem;letter-spacing:.04em;color:#8aa0bb;display:flex;gap:10px 16px;flex-wrap:wrap}
+  .hero .trust b{color:#c5d2e2;font-weight:500}
+  .shot{background:var(--navy2);border:1px solid var(--line-dk);border-radius:12px;padding:10px;box-shadow:0 30px 60px -20px rgba(0,0,0,.6)}
+  .shot .top{display:flex;justify-content:space-between;font-family:"JetBrains Mono",monospace;font-size:.72rem;color:#7f95b2;padding:4px 6px 10px}
+  .shot .top .live{color:var(--mint)}
+  .shot img{display:block;width:100%;border-radius:7px;border:1px solid var(--line-dk)}
+  .shot .foot{font-family:"JetBrains Mono",monospace;font-size:.72rem;color:#7f95b2;padding:10px 6px 2px}
 
-  /* ---------- sections ---------- */
-  .block{padding:84px 0 24px}
-  .block h2{font-size:clamp(1.9rem,4.4vw,2.9rem);margin:10px 0 14px}
-  .block .intro{color:var(--soft);max-width:40em;margin-bottom:38px;font-size:1.05rem}
-  .mark:before{content:"";display:block;width:54px;height:10px;background:var(--brand);border:2px solid var(--ink);margin-bottom:16px}
+  /* metrics */
+  .metrics{background:var(--bg);border-bottom:1px solid var(--line)}
+  .metrics .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;padding:40px 28px}
+  .metric .n{font-size:2.3rem;font-weight:800;color:var(--ink);letter-spacing:-0.02em}
+  .metric .n span{color:var(--green)}
+  .metric p{font-size:.92rem;color:var(--muted);margin-top:2px}
 
-  /* flagship demo */
-  .demo{background:var(--ink);color:var(--sheet);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-  .demo .intro{color:#cfdcea}
-  .demo h2{color:var(--sheet)}
-  .demo .mark:before{border-color:var(--mint);background:var(--mint)}
-  .demos{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-bottom:34px}
-  .demos figure{background:var(--ink2);border:2px solid var(--line);padding:12px}
-  .demos img{display:block;width:100%;border:1px solid var(--line)}
-  .demos figcaption{font-family:"JetBrains Mono",monospace;font-size:.78rem;color:var(--dim);padding:10px 4px 2px}
+  /* sections */
+  section{padding:96px 0}
+  .head{max-width:46em;margin-bottom:46px}
+  .head h2{font-size:clamp(1.8rem,3.8vw,2.6rem);font-weight:700;margin:12px 0 14px}
+  .head p{color:var(--body);font-size:1.06rem}
+  .tint{background:var(--bg2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+
+  /* demo (dark) */
+  .demo{background:var(--navy);color:#fff}
+  .demo h2{color:#fff}
+  .demo .head p{color:#c5d2e2}
+  .demos{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-bottom:30px}
+  .demos figure{background:var(--navy2);border:1px solid var(--line-dk);border-radius:12px;padding:10px}
+  .demos img{display:block;width:100%;border-radius:7px;border:1px solid var(--line-dk)}
+  .demos figcaption{font-family:"JetBrains Mono",monospace;font-size:.76rem;color:#8aa0bb;padding:10px 4px 2px}
   .demos figcaption b{color:var(--mint);font-weight:500}
-  .pipe{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border:2px solid var(--line);background:var(--ink2)}
-  .pipe li{list-style:none;padding:22px;border-right:2px solid var(--line);counter-increment:st}
-  .pipe li:last-child{border-right:0}
-  .pipe li .n{font-family:"JetBrains Mono",monospace;color:var(--mint);font-size:.82rem;letter-spacing:.1em}
-  .pipe li h3{font-size:1.1rem;margin:8px 0 6px;color:var(--sheet)}
-  .pipe li p{color:var(--dim);font-size:.93rem}
-  .demo .acts{margin-top:30px}
+  .pipe{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-bottom:34px}
+  .pipe li{list-style:none;background:var(--navy2);border:1px solid var(--line-dk);border-radius:10px;padding:22px}
+  .pipe .n{font-family:"JetBrains Mono",monospace;font-size:.76rem;letter-spacing:.08em;color:var(--mint)}
+  .pipe h3{color:#fff;font-size:1.05rem;margin:9px 0 6px}
+  .pipe p{color:#9fb1c7;font-size:.92rem}
 
-  /* capabilities */
-  .caps{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
-  .cap{background:var(--sheet);border:2px solid var(--ink);padding:28px;transition:transform .15s,box-shadow .15s}
-  .cap:hover{transform:translate(-3px,-3px);box-shadow:7px 7px 0 var(--brand)}
-  .cap .ico{display:inline-grid;place-items:center;width:50px;height:50px;background:var(--brand);color:var(--mint);margin-bottom:14px}
-  .cap h3{font-size:1.3rem;margin-bottom:8px}
-  .cap p{color:var(--soft);font-size:.99rem}
-  .cap ul{list-style:none;margin-top:14px;font-size:.92rem;font-family:"JetBrains Mono",monospace;color:var(--ink)}
-  .cap li{padding-left:18px;position:relative;margin-bottom:5px}
-  .cap li:before{content:"";position:absolute;left:0;top:.5em;width:8px;height:8px;background:var(--mint);border:1.5px solid var(--ink)}
+  /* capability + work cards */
+  .grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  .card{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:28px;transition:box-shadow .18s,transform .18s,border-color .18s}
+  .card:hover{box-shadow:0 18px 40px -22px rgba(16,24,40,.28);transform:translateY(-3px);border-color:#d4dce6}
+  .ico{display:inline-grid;place-items:center;width:46px;height:46px;border-radius:9px;background:#E9F5F0;color:var(--green);margin-bottom:16px}
+  .card h3{font-size:1.22rem;margin-bottom:9px}
+  .card p{font-size:.98rem;color:var(--body)}
+  .card ul{list-style:none;margin-top:16px;display:flex;flex-wrap:wrap;gap:7px}
+  .card li{font-family:"JetBrains Mono",monospace;font-size:.78rem;color:var(--muted);background:var(--bg2);border:1px solid var(--line);border-radius:6px;padding:4px 9px}
+  .card .stackline{margin-top:14px;font-family:"JetBrains Mono",monospace;font-size:.8rem;color:var(--muted)}
 
   /* nvidia strip */
-  .stack-strip{background:var(--ink2);color:var(--dim);border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-top:84px}
-  .stack-strip .wrap{display:flex;align-items:center;gap:14px 34px;flex-wrap:wrap;padding:30px 24px}
-  .stack-strip .lab{font-family:"JetBrains Mono",monospace;font-size:.78rem;letter-spacing:.1em;color:var(--mint);text-transform:uppercase}
-  .stack-strip b{color:#cfdcea;font-weight:600;font-size:1.02rem}
-
-  /* work / proof */
-  .cases{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-  .case{background:var(--sheet);border:2px solid var(--ink);padding:24px;transition:transform .15s,box-shadow .15s}
-  .case:hover{transform:translate(-3px,-3px);box-shadow:6px 6px 0 var(--brand)}
-  .case .ico{display:inline-grid;place-items:center;width:46px;height:46px;background:var(--brand);color:var(--mint);margin-bottom:12px}
-  .case h3{font-size:1.18rem;margin-bottom:8px}
-  .case p{color:var(--soft);font-size:.96rem}
-  .case .stackline{margin-top:12px;font-family:"JetBrains Mono",monospace;font-size:.82rem;color:var(--ink)}
+  .strip{background:var(--navy2);border-top:1px solid var(--line-dk);border-bottom:1px solid var(--line-dk)}
+  .strip .wrap{display:flex;align-items:center;gap:14px 36px;flex-wrap:wrap;padding:28px}
+  .strip .lab{font-family:"JetBrains Mono",monospace;font-size:.76rem;letter-spacing:.12em;text-transform:uppercase;color:var(--mint)}
+  .strip b{color:#c5d2e2;font-weight:600}
 
   /* about */
-  .tint{background:#e2ebe8;border-top:2px solid var(--ink);border-bottom:2px solid var(--ink);margin-top:84px;padding-bottom:84px}
-  .team{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-bottom:46px}
-  .team h3{font-size:1.1rem;margin-bottom:8px;padding-top:14px;border-top:4px solid var(--brand)}
-  .team p{color:var(--soft);font-size:.96rem}
-  .who{display:grid;grid-template-columns:250px 1fr;gap:48px;align-items:center}
-  .photo{position:relative;transform:rotate(-2.5deg);background:var(--sheet);padding:12px 12px 16px;border:2px solid var(--ink);box-shadow:8px 8px 0 var(--brand)}
-  .photo img{display:block;width:100%;aspect-ratio:1;object-fit:cover}
-  .photo:before{content:"";position:absolute;top:-14px;left:50%;width:92px;height:26px;margin-left:-46px;background:var(--mint);border:1.5px solid var(--ink);transform:rotate(3deg)}
-  .who .name{font-size:1.5rem}
-  .who p{color:var(--soft);max-width:34em;margin-top:12px}
-  .facts{display:flex;gap:38px;flex-wrap:wrap;margin-top:24px}
-  .facts div{font-size:.92rem;color:var(--soft);max-width:11em}
-  .facts .num{display:block;font-family:"Big Shoulders Display",sans-serif;font-weight:900;font-size:3.4rem;line-height:.9;color:var(--ink)}
+  .team{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-bottom:52px}
+  .team h3{font-size:1.1rem;margin-bottom:8px}
+  .team .rule{width:40px;height:3px;background:var(--green);border-radius:2px;margin-bottom:16px}
+  .team p{font-size:.97rem;color:var(--body)}
+  .who{display:grid;grid-template-columns:240px 1fr;gap:48px;align-items:center}
+  .who .photo{border-radius:12px;overflow:hidden;border:1px solid var(--line);box-shadow:0 20px 44px -26px rgba(16,24,40,.4)}
+  .who .photo img{display:block;width:100%;aspect-ratio:1;object-fit:cover}
+  .who .name{font-size:1.4rem}
+  .who .role{font-family:"JetBrains Mono",monospace;font-size:.82rem;color:var(--green);margin:4px 0 14px}
+  .who p{color:var(--body);max-width:36em}
 
-  /* services (demoted) */
-  .also .intro{max-width:44em}
-  .alsogrid{display:grid;grid-template-columns:1.1fr 1fr;gap:22px}
-  .panel{background:var(--sheet);border:2px solid var(--ink);padding:26px}
-  .panel h3{font-size:1.2rem;margin-bottom:8px}
-  .panel p{color:var(--soft);font-size:.96rem}
-  .panel ul{list-style:none;margin-top:14px;columns:2;font-size:.93rem}
-  .panel li{padding-left:16px;position:relative;margin-bottom:6px;break-inside:avoid}
-  .panel li:before{content:"";position:absolute;left:0;top:.5em;width:7px;height:7px;background:var(--brand);border:1.5px solid var(--ink)}
-  .panel .links{margin-top:16px;display:flex;flex-wrap:wrap;gap:8px 18px}
-  .panel .links a{font-weight:700;font-size:.94rem;color:var(--brand);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}
-  .panel .links a:hover{color:var(--ink)}
+  /* software (demoted) */
+  .alsogrid{display:grid;grid-template-columns:1.05fr 1fr;gap:22px}
+  .panel{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:28px}
+  .panel h3{font-size:1.18rem;margin-bottom:9px}
+  .panel p{font-size:.97rem;color:var(--body)}
+  .panel ul{list-style:none;margin-top:16px;columns:2;font-size:.93rem}
+  .panel li{padding-left:18px;position:relative;margin-bottom:8px;break-inside:avoid;color:var(--body)}
+  .panel li:before{content:"";position:absolute;left:0;top:.6em;width:6px;height:6px;border-radius:50%;background:var(--green)}
+  .panel .links{margin-top:18px;display:flex;flex-wrap:wrap;gap:10px 18px}
+  .panel .links a{font-weight:600;font-size:.93rem;color:var(--green)}
+  .panel .links a:hover{text-decoration:underline;text-underline-offset:3px}
 
   /* contact */
-  .ask{background:var(--ink);color:var(--sheet);border-top:1px solid var(--line);margin-top:84px}
-  .ask .wrap{padding:78px 24px}
-  .ask h2{font-size:clamp(2rem,5vw,3.5rem);max-width:16em}
-  .ask p{color:#cfdcea;font-weight:500;max-width:36em;margin:20px 0 28px}
-  .ask a.mail{font-weight:800;font-stretch:112%;font-size:clamp(1.3rem,3.6vw,2.1rem);color:var(--sheet);text-decoration:underline;text-decoration-color:var(--mint);text-decoration-thickness:4px;text-underline-offset:8px}
+  .ask{background:var(--navy);color:#fff}
+  .ask h2{color:#fff;font-size:clamp(1.9rem,4.4vw,3rem);max-width:16em}
+  .ask p{color:#c5d2e2;margin:18px 0 28px;max-width:38em}
+  .ask a.mail{font-weight:700;font-size:clamp(1.25rem,3vw,1.9rem);color:#fff;border-bottom:3px solid var(--mint);padding-bottom:3px}
   .ask a.mail:hover{color:var(--mint)}
-  footer{background:#0A1420;color:var(--dim);font-size:.88rem;border-top:1px solid var(--line)}
-  .fcols{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:34px;padding:44px 24px 28px}
-  .fcols strong{display:block;color:var(--sheet);margin-bottom:10px;font-stretch:112%}
-  .fcols a,.fcols span{display:block;color:var(--dim);text-decoration:none;margin-bottom:6px}
+
+  footer{background:#0A1420;color:#8aa0bb;font-size:.9rem}
+  .fcols{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:34px;padding:52px 28px 30px}
+  .fcols strong{display:block;color:#fff;margin-bottom:12px;font-weight:600}
+  .fcols a,.fcols span{display:block;color:#8aa0bb;margin-bottom:8px}
   .fcols a:hover{color:var(--mint)}
   .fcols p{max-width:24em}
-  .fcols a.flogo{display:flex;align-items:center;gap:12px;margin-bottom:14px}
-  .fcols a.flogo strong{margin:0;font-size:1.12rem}
-  .fine{border-top:1px solid var(--line);padding:18px 24px}
-  .fine .wrap{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;padding:0}
+  .flogo{display:flex;align-items:center;gap:11px;margin-bottom:14px}
+  .flogo img{width:38px;height:38px}
+  .flogo strong{margin:0;font-size:1.1rem}
+  .fine{border-top:1px solid var(--line-dk)}
+  .fine .wrap{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;padding:18px 28px}
 
-  /* reveal */
-  .rise{opacity:0;transform:translateY(16px)}
+  .rise{opacity:0;transform:translateY(14px)}
   .rise.in{opacity:1;transform:none;transition:opacity .5s ease,transform .5s ease}
 
-  @media (max-width:980px){
-    .caps,.alsogrid{grid-template-columns:1fr}
-    .cases{grid-template-columns:repeat(2,1fr)}
-    .demos{grid-template-columns:1fr}
-    .pipe{grid-template-columns:1fr 1fr}.pipe li:nth-child(2){border-right:0}.pipe li:nth-child(-n+2){border-bottom:2px solid var(--line)}
+  @media (max-width:960px){
+    .grid2,.grid3,.alsogrid,.demos{grid-template-columns:1fr}
+    .metrics .wrap{grid-template-columns:repeat(2,1fr);gap:24px}
+    .pipe{grid-template-columns:1fr 1fr}
     .team{grid-template-columns:1fr}
   }
-  @media (max-width:860px){
+  @media (max-width:820px){
     .menu{display:none}
-    .hero .wrap{grid-template-columns:1fr;gap:40px;padding-top:48px;padding-bottom:56px}
-    .who{grid-template-columns:1fr;gap:34px}.photo{max-width:220px}
+    .hero .wrap{grid-template-columns:1fr;gap:40px;padding:52px 28px 60px}
+    .who{grid-template-columns:1fr;gap:30px}.who .photo{max-width:220px}
     .panel ul{columns:1}
-    .cases{grid-template-columns:1fr}
   }
   @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.rise{opacity:1;transform:none}}
 </style>
@@ -199,94 +186,99 @@
         <a href="#capabilities">What we build</a>
         <a href="#work">Work</a>
         <a href="#about">About</a>
-        <a href="#also">Software</a>
+        <a href="#software">Software</a>
       </div>
-      <a class="go slim" href="#contact">Talk to us</a>
+      <a class="btn mint" href="#contact">Talk to us</a>
     </nav>
   </div>
 </header>
 
 <main id="top">
-  <section class="hero">
+  <section class="hero" style="padding:0">
     <div class="wrap">
       <div>
-        <p class="eyebrow">Physical AI · NVIDIA Isaac Sim · Edge</p>
-        <h1>We build robot perception and <em>prove it in simulation.</em></h1>
-        <p class="lead">Tenth Day Labs is a physical AI studio. We build perception and robotics systems, then test them inside NVIDIA Isaac Sim against known ground truth, so they work before they ever touch the real world.</p>
+        <p class="eyebrow" style="color:var(--mint)">Physical AI · NVIDIA Isaac Sim · Edge</p>
+        <h1>Robot perception, <em>validated in simulation.</em></h1>
+        <p class="lead">Tenth Day Labs is a physical AI studio. We build perception and robotics systems and validate them inside NVIDIA Isaac Sim against known ground truth, so they perform before they ever reach the real world.</p>
         <div class="acts">
-          <a class="go" href="#demo">See the demo</a>
-          <a class="go ghost" href="#contact">Start a project</a>
+          <a class="btn mint" href="#demo">See the demo</a>
+          <a class="btn line-light" href="#contact">Start a project</a>
         </div>
         <div class="trust">
-          <span class="dot" style="color:var(--mint)">●</span><b>Isaac Sim</b> · <b>Isaac ROS</b> · <b>Omniverse</b> · <b>Jetson</b> · <b>TensorRT</b>
+          <b>Isaac Sim</b> · <b>Isaac ROS</b> · <b>Omniverse</b> · <b>Jetson</b> · <b>TensorRT</b>
         </div>
       </div>
-      <div class="frame">
-        <div class="cap"><span>onboard camera · ground truth</span><span class="dot">● live sim</span></div>
+      <div class="shot">
+        <div class="top"><span>onboard camera · ground truth</span><span class="live">● simulation</span></div>
         <img src="assets/robot-perceive.gif" alt="A robot's camera view beside its pixel-perfect ground-truth labels, generated in NVIDIA Isaac Sim">
-        <span class="tag">warehouse-sim · Isaac Sim</span>
+        <div class="foot">warehouse-sim · NVIDIA Isaac Sim</div>
       </div>
     </div>
   </section>
 
-  <!-- ===================== FLAGSHIP DEMO ===================== -->
-  <section class="demo" id="demo">
-    <div class="block wrap">
-      <p class="eyebrow">Flagship build</p>
-      <div class="mark"></div>
-      <h2>From a drawing to a tested robot.</h2>
-      <p class="intro">A warehouse floor plan goes in. A robot comes out, driving the aisles in NVIDIA Isaac Sim, seeing racks, floor and walls through an onboard camera, and scored against the plan's own labels. The whole scene, and its ground truth, is generated from the drawing. No hand-labelling.</p>
-      <div class="demos">
-        <figure class="rise">
-          <img src="assets/robot-drive.gif" alt="A four-wheeled robot driving down a warehouse aisle in simulation">
-          <figcaption><b>Drive</b> — a physics robot drives a warehouse built from a floor plan.</figcaption>
-        </figure>
-        <figure class="rise">
-          <img src="assets/robot-perceive.gif" alt="The robot's camera view beside the ground-truth segmentation labels">
-          <figcaption><b>Perceive</b> — its camera view (left) vs pixel-perfect ground-truth labels (right).</figcaption>
-        </figure>
-      </div>
-      <ol class="pipe rise">
-        <li><div class="n">01 / DRAW</div><h3>Floor plan to USD</h3><p>Our SheetZero tool exports a labelled 3D warehouse: every rack, door and wall tagged.</p></li>
-        <li><div class="n">02 / SIMULATE</div><h3>Drive it in Isaac Sim</h3><p>A torque-driven robot with real wheel physics runs the aisles under NVIDIA PhysX.</p></li>
-        <li><div class="n">03 / PERCEIVE</div><h3>See through its camera</h3><p>An onboard camera renders what the robot sees, frame by frame, as it moves.</p></li>
-        <li><div class="n">04 / SCORE</div><h3>Check against ground truth</h3><p>Perception is measured against the drawing's own labels — found before deployment, not after.</p></li>
-      </ol>
-      <div class="acts">
-        <a class="go" href="https://github.com/tenthdaylabs/warehouse-sim">Code on GitHub</a>
-        <a class="go ghost" href="#contact">Build one for your site</a>
-      </div>
-    </div>
-  </section>
-
-  <!-- ===================== CAPABILITIES ===================== -->
-  <section class="block" id="capabilities">
+  <div class="metrics">
     <div class="wrap">
-      <p class="eyebrow">What we build</p>
-      <div class="mark"></div>
-      <h2>Physical AI, end to end.</h2>
-      <p class="intro">Perception that runs on real hardware, simulation that proves it first, and the deployment to put it on devices in the field.</p>
-      <div class="caps">
-        <article class="cap rise">
-          <span class="ico"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></span>
+      <div class="metric"><div class="n">13<span>+</span></div><p>years building vision & edge AI</p></div>
+      <div class="metric"><div class="n">500<span>+</span></div><p>edge AI devices on one platform</p></div>
+      <div class="metric"><div class="n">500</div><p>cameras deployed on Jetson</p></div>
+      <div class="metric"><div class="n">Isaac</div><p>Sim · ROS · Replicator</p></div>
+    </div>
+  </div>
+
+  <!-- DEMO -->
+  <section class="demo" id="demo">
+    <div class="wrap">
+      <div class="head">
+        <p class="eyebrow" style="color:var(--mint)">Flagship build</p>
+        <h2>From a drawing to a tested robot.</h2>
+        <p>A warehouse floor plan goes in. A robot comes out, driving the aisles in NVIDIA Isaac Sim, perceiving racks, floor and walls through an onboard camera, and scored against the plan's own labels. The scene and its ground truth are generated from the drawing, with no hand-labelling.</p>
+      </div>
+      <div class="demos">
+        <figure class="rise"><img src="assets/robot-drive.gif" alt="A robot driving down a warehouse aisle in simulation"><figcaption><b>Drive</b> &nbsp;a physics robot drives a warehouse built from a floor plan.</figcaption></figure>
+        <figure class="rise"><img src="assets/robot-perceive.gif" alt="The robot's camera view beside ground-truth segmentation labels"><figcaption><b>Perceive</b> &nbsp;camera view (left) vs pixel-perfect ground-truth labels (right).</figcaption></figure>
+      </div>
+      <ul class="pipe rise">
+        <li><div class="n">01 / DRAW</div><h3>Floor plan to USD</h3><p>Our SheetZero tool exports a labelled 3D warehouse. Every rack, door and wall is tagged.</p></li>
+        <li><div class="n">02 / SIMULATE</div><h3>Drive it in Isaac Sim</h3><p>A physics robot runs the aisles under NVIDIA PhysX with real wheel dynamics.</p></li>
+        <li><div class="n">03 / PERCEIVE</div><h3>See through its camera</h3><p>An onboard camera renders what the robot sees, frame by frame, as it moves.</p></li>
+        <li><div class="n">04 / SCORE</div><h3>Check against ground truth</h3><p>Perception is measured against the drawing's own labels. Failures surface before deployment.</p></li>
+      </ul>
+      <div class="acts" style="display:flex;gap:12px;flex-wrap:wrap">
+        <a class="btn mint" href="https://github.com/tenthdaylabs/warehouse-sim">Code on GitHub</a>
+        <a class="btn line-light" href="#contact">Build one for your facility</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- CAPABILITIES -->
+  <section id="capabilities">
+    <div class="wrap">
+      <div class="head">
+        <p class="eyebrow">What we build</p>
+        <h2>Physical AI, end to end.</h2>
+        <p>Perception that runs on real hardware, simulation that proves it first, and the deployment to put it on devices in the field.</p>
+      </div>
+      <div class="grid2">
+        <article class="card rise">
+          <span class="ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></span>
           <h3>Robot & scene perception</h3>
-          <p>Detection, segmentation, tracking and measurement from cameras and depth — the vision a machine needs to act in the physical world.</p>
+          <p>Detection, segmentation, tracking and measurement from cameras and depth, the vision a machine needs to act in the physical world.</p>
           <ul><li>object detection & tracking</li><li>semantic segmentation</li><li>counting & measurement</li></ul>
         </article>
-        <article class="cap rise">
-          <span class="ico"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><path d="M3 7l9-4 9 4-9 4-9-4z"/><path d="M3 7v10l9 4 9-4V7M12 11v10"/></svg></span>
+        <article class="card rise">
+          <span class="ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 7l9-4 9 4-9 4-9-4z"/><path d="M3 7v10l9 4 9-4V7M12 11v10"/></svg></span>
           <h3>Simulation & synthetic data</h3>
-          <p>Digital twins and labelled training data in NVIDIA Isaac Sim and Omniverse Replicator — pixel-perfect ground truth, generated, not drawn by hand.</p>
-          <ul><li>Isaac Sim digital twins</li><li>Replicator synthetic data</li><li>sim scenes from your drawings</li></ul>
+          <p>Digital twins and labelled training data in NVIDIA Isaac Sim and Omniverse Replicator, pixel-perfect ground truth generated rather than drawn by hand.</p>
+          <ul><li>Isaac Sim digital twins</li><li>Replicator synthetic data</li><li>scenes from your drawings</li></ul>
         </article>
-        <article class="cap rise">
-          <span class="ico"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M1 9h3M1 15h3M20 9h3M20 15h3"/></svg></span>
+        <article class="card rise">
+          <span class="ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M1 9h3M1 15h3M20 9h3M20 15h3"/></svg></span>
           <h3>Edge AI deployment</h3>
           <p>Models optimised to run in real time on-device, on NVIDIA Jetson, and managed across fleets of hundreds of devices in the field.</p>
-          <ul><li>Jetson & TensorRT</li><li>real-time on-device inference</li><li>fleet rollout & monitoring</li></ul>
+          <ul><li>Jetson & TensorRT</li><li>real-time inference</li><li>fleet rollout</li></ul>
         </article>
-        <article class="cap rise">
-          <span class="ico"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><path d="M12 3l8 3v6c0 5-3 8-8 9-5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></span>
+        <article class="card rise">
+          <span class="ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3l8 3v6c0 5-3 8-8 9-5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></span>
           <h3>Validation & sim-to-real</h3>
           <p>We score perception against the simulator's ground truth and surface failure cases before anything ships. You see the number, not a promise.</p>
           <ul><li>ground-truth scoring</li><li>failure-case discovery</li><li>test before deploy</li></ul>
@@ -295,69 +287,68 @@
     </div>
   </section>
 
-  <div class="stack-strip">
+  <div class="strip">
     <div class="wrap">
       <span class="lab">Built on NVIDIA</span>
       <b>Isaac Sim</b><b>Isaac ROS</b><b>Omniverse Replicator</b><b>Jetson</b><b>TensorRT</b><b>CUDA</b>
     </div>
   </div>
 
-  <!-- ===================== WORK / PROOF ===================== -->
-  <section class="block" id="work">
+  <!-- WORK -->
+  <section class="tint" id="work">
     <div class="wrap">
-      <p class="eyebrow">Track record</p>
-      <div class="mark"></div>
-      <h2>Vision and edge AI, already shipped.</h2>
-      <p class="intro">Physical AI isn't new ground for us. These are systems our founder designed and built — cameras, edge devices and computer vision at real scale. Client names left out.</p>
-      <div class="cases">
-        <article class="case rise"><span class="ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></span><h3>500-camera traffic enforcement</h3><p>Number-plate reading on NVIDIA Jetson at the roadside, with a cloud side to manage the cameras and review results.</p><p class="stackline">computer vision · Jetson · edge</p></article>
-        <article class="case rise"><span class="ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><path d="M13 3L5 14h6l-1 7 8-11h-6z"/></svg></span><h3>Fleet platform for 500+ edge devices</h3><p>One dashboard to monitor and update hundreds of AI devices in the field, with staged updates and automatic rollback.</p><p class="stackline">React · Python · Kafka · AWS</p></article>
-        <article class="case rise"><span class="ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 9h18M8 13h2"/></svg></span><h3>Load volume from one camera</h3><p>Estimates the volume of a forklift load from a single fixed camera, and reports the result with an uncertainty range.</p><p class="stackline">OpenCV · single-camera geometry</p></article>
-        <article class="case rise"><span class="ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><path d="M3 20h18M5 20V9l7-5 7 5v11"/><rect x="10" y="13" width="4" height="7"/></svg></span><h3>SheetZero — plan to 3D</h3><p>Turns a few sizes into a dimensioned building and a 3D model in Blender. It now exports the labelled scenes our robots are tested in.</p><p class="stackline">Python · Blender · USD export</p></article>
-        <article class="case rise"><span class="ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><path d="M4 5h7a2 2 0 0 1 2 2v13a2 2 0 0 0-2-2H4zM20 5h-5a2 2 0 0 0-2 2v13a2 2 0 0 1 2-2h5z"/></svg></span><h3>AI knowledge platform</h3><p>Streaming answers over large technical documentation, with separate, isolated data for every customer.</p><p class="stackline">RAG · FastAPI · React · PostgreSQL</p></article>
-        <article class="case rise"><span class="ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><h3>Online marketplace, built & run</h3><p>A full e-commerce marketplace designed, built and operated end to end by our founder. Live at numismarket.co.in.</p><p class="stackline">full stack · e-commerce</p></article>
+      <div class="head">
+        <p class="eyebrow">Track record</p>
+        <h2>Vision and edge AI, already shipped.</h2>
+        <p>Physical AI is not new ground for us. These are systems our founder designed and built, cameras, edge devices and computer vision at real scale. Client names are left out.</p>
+      </div>
+      <div class="grid3">
+        <article class="card rise"><span class="ico"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></span><h3>500-camera traffic enforcement</h3><p>Number-plate reading on NVIDIA Jetson at the roadside, with a cloud side to manage the cameras and review results.</p><p class="stackline">computer vision · Jetson · edge</p></article>
+        <article class="card rise"><span class="ico"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M13 3L5 14h6l-1 7 8-11h-6z"/></svg></span><h3>Fleet of 500+ edge devices</h3><p>One dashboard to monitor and update hundreds of AI devices in the field, with staged updates and automatic rollback.</p><p class="stackline">React · Python · Kafka · AWS</p></article>
+        <article class="card rise"><span class="ico"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 9h18M8 13h2"/></svg></span><h3>Load volume from one camera</h3><p>Estimates the volume of a forklift load from a single fixed camera, and reports the result with an uncertainty range.</p><p class="stackline">OpenCV · single-camera geometry</p></article>
+        <article class="card rise"><span class="ico"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 20h18M5 20V9l7-5 7 5v11"/><rect x="10" y="13" width="4" height="7"/></svg></span><h3>SheetZero — plan to 3D</h3><p>Turns a few sizes into a dimensioned building and a 3D model. It now exports the labelled scenes our robots are tested in.</p><p class="stackline">Python · Blender · USD export</p></article>
+        <article class="card rise"><span class="ico"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 5h7a2 2 0 0 1 2 2v13a2 2 0 0 0-2-2H4zM20 5h-5a2 2 0 0 0-2 2v13a2 2 0 0 1 2-2h5z"/></svg></span><h3>AI knowledge platform</h3><p>Streaming answers over large technical documentation, with separate, isolated data for every customer.</p><p class="stackline">RAG · FastAPI · React · PostgreSQL</p></article>
+        <article class="card rise"><span class="ico"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><h3>Online marketplace, built & run</h3><p>A full e-commerce marketplace designed, built and operated end to end by our founder. Live at numismarket.co.in.</p><p class="stackline">full stack · e-commerce</p></article>
       </div>
     </div>
   </section>
 
-  <!-- ===================== ABOUT ===================== -->
-  <section class="block tint" id="about">
+  <!-- ABOUT -->
+  <section id="about">
     <div class="wrap">
-      <p class="eyebrow">The studio</p>
-      <div class="mark"></div>
-      <h2>Engineer-led, built for physical AI.</h2>
-      <p class="intro">A studio in Hyderabad, India, where senior engineering works alongside skilled AI agents. We work with companies worldwide.</p>
-      <div class="team">
-        <div><h3>Senior engineering in charge</h3><p>Every project is designed, reviewed and signed off by an engineer with 13+ years building vision and edge AI systems.</p></div>
-        <div><h3>AI agents on every build</h3><p>Our own AI agents write first-draft code, run tests, review changes and prepare the write-up. A person checks their work before it reaches you.</p></div>
-        <div><h3>Specialists when needed</h3><p>For larger robotics and integration work we bring in trusted engineers, so the team fits the job.</p></div>
+      <div class="head">
+        <p class="eyebrow">The studio</p>
+        <h2>Engineer-led, built for physical AI.</h2>
+        <p>A studio in Hyderabad, India, where senior engineering works alongside skilled AI agents. We work with companies worldwide.</p>
       </div>
-    </div>
-    <div class="wrap who">
-      <div class="photo"><img src="assets/pradeep.jpg" alt="Pradeep Nagireddy, founder of Tenth Day Labs"></div>
-      <div>
-        <h3 class="name">Pradeep Nagireddy, founder</h3>
-        <p>Full stack and AI engineer in Hyderabad. Joined an edge AI company as employee number 2 and led a team of 10 while still writing code — shipping computer vision on NVIDIA Jetson at the roadside and a platform for 500+ edge devices. Now a part-time PhD researcher in computer vision. He leads every project himself.</p>
-        <div class="facts">
-          <div><span class="num" data-count="13">13</span>years building software</div>
-          <div><span class="num" data-count="500">500</span>edge AI devices on one platform</div>
-          <div><span class="num" data-count="10">10</span>engineers led</div>
+      <div class="team">
+        <div><div class="rule"></div><h3>Senior engineering in charge</h3><p>Every project is designed, reviewed and signed off by an engineer with 13+ years building vision and edge AI systems.</p></div>
+        <div><div class="rule"></div><h3>AI agents on every build</h3><p>Our own AI agents write first-draft code, run tests, review changes and prepare the write-up. A person checks their work before it reaches you.</p></div>
+        <div><div class="rule"></div><h3>Specialists when needed</h3><p>For larger robotics and integration work we bring in trusted engineers, so the team fits the job.</p></div>
+      </div>
+      <div class="who">
+        <div class="photo"><img src="assets/pradeep.jpg" alt="Pradeep Nagireddy, founder of Tenth Day Labs"></div>
+        <div>
+          <h3 class="name">Pradeep Nagireddy</h3>
+          <p class="role">Founder</p>
+          <p>Full stack and AI engineer in Hyderabad. Joined an edge AI company as employee number 2 and led a team of 10 while still writing code, shipping computer vision on NVIDIA Jetson at the roadside and a platform for 500+ edge devices. Now a part-time PhD researcher in computer vision. He leads every project himself.</p>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ===================== SOFTWARE (demoted services) ===================== -->
-  <section class="block also" id="also">
+  <!-- SOFTWARE (demoted) -->
+  <section class="tint" id="software">
     <div class="wrap">
-      <p class="eyebrow">Also from the studio</p>
-      <div class="mark"></div>
-      <h2>AI software & automation.</h2>
-      <p class="intro">Physical AI is where we're heading. Alongside it, the studio still builds AI software — assistants, automation and document tools — and ships open-source tools you can use today.</p>
+      <div class="head">
+        <p class="eyebrow">Also from the studio</p>
+        <h2>AI software & automation.</h2>
+        <p>Physical AI is where we are heading. Alongside it, the studio builds AI software, assistants, automation and document tools, and ships open-source tools you can use today.</p>
+      </div>
       <div class="alsogrid">
         <div class="panel">
           <h3>Build & automation work</h3>
-          <p>AI features inside your product, assistants, and back-office automation — scoped and priced in writing before we start, with a person in control of the steps that matter.</p>
+          <p>AI features inside your product, assistants, and back-office automation. Scoped and priced in writing before we start, with a person in control of the steps that matter.</p>
           <ul>
             <li>AI inside your product</li>
             <li>Support & sales assistants</li>
@@ -366,16 +357,16 @@
             <li>Knowledge assistants</li>
             <li>Voice assistants</li>
           </ul>
-          <div class="links"><a href="#contact">Start a project</a></div>
+          <div class="links"><a href="#contact">Start a project →</a></div>
         </div>
         <div class="panel">
           <h3>Open-source tools</h3>
-          <p>Free, MIT-licensed tools for everyday business jobs — each runs on your own computer with a demo on sample data.</p>
+          <p>Free, MIT-licensed tools for everyday business jobs. Each runs on your own computer with a demo on sample data.</p>
           <div class="links">
             <a href="https://github.com/tenthdaylabs/invoice-assistant">Invoice assistant</a>
             <a href="https://github.com/tenthdaylabs/support-inbox-assistant">Support inbox</a>
             <a href="https://github.com/tenthdaylabs/gst-2b-reconciler">GSTR-2B reconciler</a>
-            <a href="https://github.com/tenthdaylabs/bank-statement-ledger">Bank statement ledger</a>
+            <a href="https://github.com/tenthdaylabs/bank-statement-ledger">Bank ledger</a>
             <a href="https://github.com/tenthdaylabs">All on GitHub →</a>
           </div>
         </div>
@@ -385,9 +376,9 @@
 
   <section class="ask" id="contact">
     <div class="wrap">
-      <p class="eyebrow">Work with us</p>
-      <h2>Have a perception or robotics problem? Send it over.</h2>
-      <p>Tell us what you want a machine to see or do, and what footage, drawings or hardware you have. You get back an approach, a scope and what a first tested result would look like.</p>
+      <p class="eyebrow" style="color:var(--mint)">Work with us</p>
+      <h2 style="margin-top:12px">Have a perception or robotics problem? Send it over.</h2>
+      <p>Tell us what you want a machine to see or do, and what footage, drawings or hardware you have. You get back an approach, a scope, and what a first tested result would look like.</p>
       <a class="mail" href="mailto:hello@tenthdaylabs.com?subject=Physical%20AI%20project">hello@tenthdaylabs.com</a>
     </div>
   </section>
@@ -395,9 +386,9 @@
 
 <footer>
   <div class="wrap fcols">
-    <div><a class="flogo" href="#top"><img src="assets/logo-mark.svg" width="42" height="42" alt=""><strong>Tenth Day Labs</strong></a><p>A physical AI studio. Robot perception and edge AI, proven in NVIDIA Isaac Sim before it ships.</p></div>
+    <div><a class="flogo" href="#top"><img src="assets/logo-mark.svg" alt=""><strong>Tenth Day Labs</strong></a><p>A physical AI studio. Robot perception and edge AI, validated in NVIDIA Isaac Sim before it ships.</p></div>
     <div><strong>Build</strong><a href="#demo">Flagship demo</a><a href="#capabilities">Perception</a><a href="#capabilities">Simulation</a><a href="#capabilities">Edge AI</a></div>
-    <div><strong>Studio</strong><a href="#work">Work</a><a href="#about">About</a><a href="#also">AI software</a><a href="https://github.com/tenthdaylabs">Open source</a></div>
+    <div><strong>Studio</strong><a href="#work">Work</a><a href="#about">About</a><a href="#software">AI software</a><a href="https://github.com/tenthdaylabs">Open source</a></div>
     <div><strong>Contact</strong><a href="mailto:hello@tenthdaylabs.com">hello@tenthdaylabs.com</a><span>Hyderabad, India</span></div>
   </div>
   <div class="fine"><div class="wrap"><span>© 2026 Tenth Day Labs</span><span class="mono">Physical AI · Isaac Sim · Edge</span></div></div>
@@ -406,27 +397,13 @@
 <script>
 (() => {
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  /* reveal on scroll */
   if (!reduce && 'IntersectionObserver' in window) {
     const io = new IntersectionObserver((es) => es.forEach(e => {
       if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
-    }), { threshold: 0.18 });
+    }), { threshold: 0.15 });
     document.querySelectorAll('.rise').forEach(el => io.observe(el));
   } else {
     document.querySelectorAll('.rise').forEach(el => el.classList.add('in'));
-  }
-
-  /* founder numbers count up once in view */
-  if (!reduce && 'IntersectionObserver' in window) {
-    const io = new IntersectionObserver(es => es.forEach(en => {
-      if (!en.isIntersecting) return;
-      io.unobserve(en.target);
-      const end = +en.target.dataset.count, t0 = performance.now();
-      (function tick(t){ const k = Math.min(1,(t-t0)/900), e = 1-Math.pow(1-k,3);
-        en.target.textContent = Math.round(end*e); if (k<1) requestAnimationFrame(tick); })(t0);
-    }), { threshold: 0.6 });
-    document.querySelectorAll('[data-count]').forEach(c => io.observe(c));
   }
 })();
 </script>
